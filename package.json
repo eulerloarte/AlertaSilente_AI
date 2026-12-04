@@ -1,0 +1,11 @@
+{
+  "name": "alertasilente-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build_frontend.mjs",
+    "dev": "node scripts/serve_frontend.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

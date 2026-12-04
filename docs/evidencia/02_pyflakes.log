@@ -1,0 +1,9 @@
+# Análisis estático
+# Fecha: 2026-10-22T17:06:51
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python -m pyflakes alertasilente tests scripts main.py
+######################################################################
+
+# Código de salida: 0

@@ -1,0 +1,23 @@
+# Demo A3
+# Fecha: 2026-10-22T17:08:37
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python main.py demo-algoritmos --algoritmo A3
+######################################################################
+==============================================================================
+A3 · Clasificación de sonidos (YAMNet + agregación propia de sub-fragmentos)
+  Ventana de 2 s = 32000 muestras -> sub-fragmentos de 15600 que empiezan en [0, 7680, 15360]
+  Agregación de ejemplo (3 sub-fragmentos x 3 clases): max = [0.8, 0.9, 0.7], media = [0.4, 0.4, 0.37]
+  1-31482-A-42.wav (ESC-50: siren) 8.3 ms | top-3: Opera 0.26, Siren 0.20, Speech 0.20
+    regla «Sirena»: confianza 0.20 vs umbral 0.40 -> no supera el umbral
+  1-101336-A-30.wav (ESC-50: door_wood_knock) 7.7 ms | top-3: Door 0.67, Knock 0.67, Tap 0.20
+    regla «Golpes en la puerta»: confianza 0.67 vs umbral 0.35 -> ACIERTO
+  1-187207-A-20.wav (ESC-50: crying_baby) 6.4 ms | top-3: Speech 0.59, Child speech, kid speaking 0.15, Slap, smack 0.08
+    regla «Llanto de bebé»: confianza 0.02 vs umbral 0.40 -> no supera el umbral
+==============================================================================
+
+[stderr]
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+
+# Código de salida: 0

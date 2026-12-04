@@ -1,0 +1,47 @@
+__pycache__/
+*.pyc
+.venv/
+data/*.db
+data/ESC-50-master/
+backend/models/*.joblib
+.pytest_cache/
+.coverage
+build/
+dist/
+*.egg-info/
+/data/
+.mypy_cache/
+frontend/movil/node_modules/
+frontend/movil/www/
+frontend/movil/android/
+
+# Datos y configuración local
+/backend/data/
+backend/.env
+.env
+tmp_pytest_*/
+# Variantes locales de entorno; conservar el ejemplo documentado
+/.env.*
+/backend/.env.*
+!/backend/.env.example
+
+# Entregas, respaldos locales, APK y claves de firma: no subir al repositorio
+/entregables/
+/frontend/movil/*.apk
+/frontend/movil/firma/*.key.pem
+/backend/entorno-versiones-temporal.txt
+
+# Configuración privada en cualquier carpeta; los ejemplos sí se versionan
+**/.env.*
+!**/.env.example
+/.impeccable/config.local.json
+/.impeccable/hook.cache.json
+
+# Entorno de compilación Windows local
+/.venv-build/
+
+# Archivos locales de Vercel y dependencias Node
+.vercel/
+node_modules/
+tmp_vercel_cli_*/
+tmp_visual_vercel_*/

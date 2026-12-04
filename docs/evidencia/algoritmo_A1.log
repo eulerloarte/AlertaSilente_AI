@@ -1,0 +1,20 @@
+# Demo A1
+# Fecha: 2026-10-22T17:08:35
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python main.py demo-algoritmos --algoritmo A1
+######################################################################
+==============================================================================
+A1 · Captura y validación de audio
+  tono 440 Hz de 2 s (válido)                      -> ACEPTADA  sin observaciones
+  señal vacía                                      -> RECHAZADA La señal está vacía.
+  0,05 s (demasiado corta)                         -> RECHAZADA Señal demasiado corta (0.05 s; mínimo 0.1 s).
+  contiene NaN                                     -> RECHAZADA La señal contiene 306 valores NaN/Inf.
+  valores en +-32768 (enteros sin normalizar)      -> RECHAZADA Valores fuera de [-1, 1] (pico 16384.00): ¿faltó normalizar enteros a float?; Saturación: 99.5% de las muestras están recortadas.
+  estéreo (2 dimensiones)                          -> RECHAZADA La señal debe ser mono (1 dimensión); tiene 2.
+  silencio digital                                 -> ACEPTADA  Silencio digital: todas las muestras son cero.
+  saturada (recortada)                             -> ACEPTADA  Saturación: 78.5% de las muestras están recortadas.
+==============================================================================
+
+# Código de salida: 0

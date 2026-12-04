@@ -1,0 +1,26 @@
+# Pruebas de A2
+# Fecha: 2026-10-22T17:08:56
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python -m pytest -v -p no:cacheprovider tests/test_a2_features.py
+######################################################################
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-9.1.1, pluggy-1.7.0 -- /home/claude/venv/bin/python
+rootdir: /home/claude/final/AlertaSilente_AI
+plugins: cov-7.1.0, platformdirs-4.12.3, anyio-4.15.1
+collecting ... collected 9 items
+
+tests/test_a2_features.py::test_hann_window_shape_and_edges PASSED       [ 11%]
+tests/test_a2_features.py::test_frame_signal_counts_and_padding PASSED   [ 22%]
+tests/test_a2_features.py::test_dominant_frequency_of_pure_tone PASSED   [ 33%]
+tests/test_a2_features.py::test_band_ratios_sum_to_one_and_locate_energy PASSED [ 44%]
+tests/test_a2_features.py::test_zero_crossing_rate_known_values PASSED   [ 55%]
+tests/test_a2_features.py::test_rms_dbfs_frames PASSED                   [ 66%]
+tests/test_a2_features.py::test_silent_frames_give_zero_frequencies PASSED [ 77%]
+tests/test_a2_features.py::test_level_meter_range_and_monotonic PASSED   [ 88%]
+tests/test_a2_features.py::test_describe_window_keys PASSED              [100%]
+
+============================== 9 passed in 0.06s ===============================
+
+# Código de salida: 0

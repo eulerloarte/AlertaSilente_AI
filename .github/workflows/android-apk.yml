@@ -1,0 +1,33 @@
+name: Compilar APK de Android
+# Genera el APK (debug) de la app móvil con Capacitor. No se puede compilar en el equipo del desarrollo si no hay Android SDK:
+# GitHub ofrece un servidor con todo instalado. Descarga el APK desde «Artifacts» al terminar.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["movil-v*"]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/movil
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+      - name: Pruebas de la app web (cuentas, rostro, administración)
+        working-directory: .
+        run: node --test tests/web/*.test.mjs
+      - run: npm install
+      - run: npm run android:agregar
+      - run: npm run apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AlertaSilente-android-debug
+          path: frontend/movil/android/app/build/outputs/apk/debug/app-debug.apk

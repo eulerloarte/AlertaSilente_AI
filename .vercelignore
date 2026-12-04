@@ -1,0 +1,22 @@
+# Nunca incluir datos personales, entornos o entregas en una compilación.
+backend/.venv/
+backend/data/
+backend/models/
+backend/samples/
+frontend/desktop/
+frontend/movil/
+frontend/android/
+entregables/
+packaging/
+tests/
+docs/
+.impeccable/
+.pytest_cache/
+**/__pycache__/
+**/.env
+**/.env.*
+.vercel/
+node_modules/
+tmp_vercel_cli_*/
+tmp_pytest_*/
+tmp_visual_vercel_*/

@@ -1,0 +1,23 @@
+[
+  {"kind": "username", "text": "Dylan Saburto.", "expected": "dylansaburto"},
+  {"kind": "username", "text": "maria punto perez", "expected": "maria.perez"},
+  {"kind": "username", "text": "Dylan guion bajo veinticinco", "expected": "dylan_veinticinco"},
+  {"kind": "username", "text": "dylan guión bajo dos cinco", "expected": "dylan_25"},
+  {"kind": "username", "text": "Juan, Pérez", "expected": "juanpérez"},
+  {"kind": "username", "text": "mayúscula Ana guion lopez", "expected": "ana-lopez"},
+  {"kind": "username", "text": "maria arroba gmail punto com", "expected": "maria@gmail.com"},
+  {"kind": "username", "text": "", "expected": ""},
+  {"kind": "password", "text": "mayúscula hola guion bajo dos cero dos seis exclamación", "expected": "Hola_2026!"},
+  {"kind": "password", "text": "Mi clave es segura", "expected": "miclaveessegura"},
+  {"kind": "password", "text": "mayúsculas abc minúsculas def uno dos tres", "expected": "ABCdef123"},
+  {"kind": "password", "text": "letra be letra a mayúscula letra ce", "expected": "baC"},
+  {"kind": "password", "text": "sol espacio luna", "expected": "sol luna"},
+  {"kind": "password", "text": "signo de dólar cinco más tres igual ocho", "expected": "$5+3=8"},
+  {"kind": "password", "text": "numeral asterisco porcentaje ampersand", "expected": "#*%&"},
+  {"kind": "password", "text": "uno dos tres cuatro cinco seis siete ocho nueve cero", "expected": "1234567890"},
+  {"kind": "password", "text": "mayúscula perro y comercial mayúscula gato", "expected": "Perro&Gato"},
+  {"kind": "password", "text": "abre paréntesis x cierra paréntesis", "expected": "(x)"},
+  {"kind": "password", "text": "punto y coma dos puntos", "expected": ";:"},
+  {"kind": "password", "text": "letra doble ve", "expected": "w"},
+  {"kind": "text", "text": "Hola mundo.", "expected": "holamundo"}
+]

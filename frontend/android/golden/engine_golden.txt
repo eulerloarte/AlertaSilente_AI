@@ -1,0 +1,1549 @@
+# Vectores de referencia generados por scripts/make_golden_vectors.py (motor de Python).
+# No editar a mano. Formato: RULE clave|prio|min|enfr|k|etiquetas|rivales | CASE nombre|sens|k|n|desactivadas|prioridades | STEP t|puntajes|alertas
+RULE doorbell|2|0.35|8.0|-|Doorbell;Ding-dong|Church bell;Change ringing (campanology)
+RULE knock|2|0.25|8.0|-|Knock|Walk, footsteps
+RULE siren|3|0.6|6.0|-|Siren;Civil defense siren;Emergency vehicle;Police car (siren);Ambulance (siren);Fire engine, fire truck (siren)|Vehicle horn, car horn, honking;Air horn, truck horn
+RULE fire_alarm|4|0.3|5.0|-|Smoke detector, smoke alarm;Fire alarm|Alarm clock
+RULE alarm|3|0.3|8.0|-|Alarm;Alarm clock;Buzzer;Car alarm|Siren;Civil defense siren;Emergency vehicle;Police car (siren);Ambulance (siren);Fire engine, fire truck (siren);Insect;Cricket
+RULE baby_cry|3|0.3|10.0|-|Baby cry, infant cry;Crying, sobbing|Cat;Meow;Caterwaul
+RULE dog_bark|1|0.6|15.0|-|Bark;Dog;Yip;Howl|Chicken, rooster;Crowing, cock-a-doodle-doo;Pig;Cat;Meow
+RULE phone|2|0.4|8.0|-|Telephone bell ringing;Ringtone;Telephone|Alarm clock;Alarm
+RULE glass_break|3|0.3|10.0|1|Shatter;Glass;Breaking|Liquid;Pour;Fill (with liquid);Drip;Water;Water tap, faucet;Toilet flush;Splash, splatter
+RULE car_horn|2|0.25|8.0|-|Vehicle horn, car horn, honking;Air horn, truck horn;Toot|Siren;Civil defense siren;Emergency vehicle;Police car (siren);Ambulance (siren);Fire engine, fire truck (siren)
+RULE explosion|3|0.75|10.0|1|Explosion;Gunshot, gunfire;Machine gun;Artillery fire;Fireworks;Firecracker|Thunder;Thunderstorm;Cap gun
+RULE scream|3|0.45|10.0|-|Screaming;Shout;Yell;Children shouting;Bellow|Laughter;Belly laugh;Cheering
+RULE water|2|0.25|30.0|3|Water tap, faucet;Sink (filling or washing);Bathtub (filling or washing)|Toilet flush;Rain;Rain on surface;Toothbrush;Electric toothbrush
+RULE boiling|2|0.4|30.0|3|Boiling;Steam whistle|-
+RULE appliance|1|0.45|20.0|-|Microwave oven;Beep, bleep|Alarm clock;Alarm;Smoke detector, smoke alarm;Fire alarm;Reversing beeps
+RULE reversing|2|0.4|15.0|-|Reversing beeps|-
+RULE thunder|1|0.55|60.0|-|Thunder;Thunderstorm|-
+RULE cat|1|0.75|20.0|-|Cat;Meow;Caterwaul|-
+RULE fire|3|0.15|20.0|3|Fire;Crackle|Crumpling, crinkling;Typing;Rain;Frying (food);Fireworks;Explosion
+RULE speech|1|0.85|30.0|3|Speech;Child speech, kid speaking;Conversation;Narration, monologue|-
+CASE timbre_dos_ventanas|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Doorbell=0.6|-
+STEP 0.5|Doorbell=0.6|doorbell@0.6@1@2
+STEP 1.0|-|-
+CASE critica_inmediata|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Fire alarm=0.35|fire_alarm@0.35@1@4
+STEP 0.5|Fire alarm=0.35|-
+CASE no_consecutivas_2_de_3|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Knock=0.5|-
+STEP 0.5|-|-
+STEP 1.0|Knock=0.5|knock@0.5@1@2
+CASE muy_separadas_no_confirman|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Knock=0.5|-
+STEP 0.5|-|-
+STEP 1.0|-|-
+STEP 1.5|Knock=0.5|-
+CASE vidrio_roto_k1|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Shatter=0.3|glass_break@0.3@1@3
+CASE umbral_exacto|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Doorbell=0.35|-
+STEP 0.5|Doorbell=0.35|doorbell@0.35@1@2
+CASE justo_debajo|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Doorbell=0.3499|-
+STEP 0.5|Doorbell=0.3499|-
+CASE sensibilidad_0|0.0|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Siren=0.5|-
+STEP 0.5|Siren=0.5|-
+STEP 1.0|Siren=0.7|-
+STEP 1.5|Siren=0.7|-
+CASE sensibilidad_1|1.0|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Bark=0.25|-
+STEP 0.5|Bark=0.25|-
+CASE categoria_desactivada|0.5|2|3|baby_cry|-|-
+STEP 0.0|Baby cry, infant cry=0.9|-
+STEP 0.5|Baby cry, infant cry=0.9|-
+CASE prioridad_cambiada|0.5|2|3|thunder,cat,fire,speech|doorbell:4|-
+STEP 0.0|Doorbell=0.5|doorbell@0.5@1@4
+CASE k3_n5|0.5|3|5|thunder,cat,fire,speech|-|-
+STEP 0.0|Telephone bell ringing=0.6|-
+STEP 0.5|Telephone bell ringing=0.6|-
+STEP 1.0|Telephone bell ringing=0.6|phone@0.6@1@2
+STEP 1.5|Telephone bell ringing=0.6|-
+STEP 2.0|Telephone bell ringing=0.6|-
+CASE k1_n1|0.5|1|1|thunder,cat,fire,speech|-|-
+STEP 0.0|Knock=0.6|knock@0.6@1@2
+STEP 0.5|Knock=0.6|-
+CASE simultaneas_orden|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Fire alarm=0.6;Dog=0.9;Doorbell=0.7|fire_alarm@0.6@1@4
+STEP 0.5|Fire alarm=0.6;Dog=0.9;Doorbell=0.7|doorbell@0.7@1@2;dog_bark@0.9@1@1
+CASE empate_prioridad_y_confianza|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Knock=0.6;Doorbell=0.6|-
+STEP 0.5|Knock=0.6;Doorbell=0.6|doorbell@0.6@1@2;knock@0.6@1@2
+CASE enfriamiento_20s|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Doorbell=0.8|-
+STEP 0.5|Doorbell=0.8|doorbell@0.8@1@2
+STEP 1.0|Doorbell=0.8|-
+STEP 1.5|Doorbell=0.8|-
+STEP 2.0|Doorbell=0.8|-
+STEP 2.5|Doorbell=0.8|-
+STEP 3.0|Doorbell=0.8|-
+STEP 3.5|Doorbell=0.8|-
+STEP 4.0|Doorbell=0.8|-
+STEP 4.5|Doorbell=0.8|-
+STEP 5.0|Doorbell=0.8|-
+STEP 5.5|Doorbell=0.8|-
+STEP 6.0|Doorbell=0.8|-
+STEP 6.5|Doorbell=0.8|-
+STEP 7.0|Doorbell=0.8|-
+STEP 7.5|Doorbell=0.8|-
+STEP 8.0|Doorbell=0.8|-
+STEP 8.5|Doorbell=0.8|doorbell@0.8@15@2
+STEP 9.0|Doorbell=0.8|-
+STEP 9.5|Doorbell=0.8|-
+STEP 10.0|Doorbell=0.8|-
+STEP 10.5|Doorbell=0.8|-
+STEP 11.0|Doorbell=0.8|-
+STEP 11.5|Doorbell=0.8|-
+STEP 12.0|Doorbell=0.8|-
+STEP 12.5|Doorbell=0.8|-
+STEP 13.0|Doorbell=0.8|-
+STEP 13.5|Doorbell=0.8|-
+STEP 14.0|Doorbell=0.8|-
+STEP 14.5|Doorbell=0.8|-
+STEP 15.0|Doorbell=0.8|-
+STEP 15.5|Doorbell=0.8|-
+STEP 16.0|Doorbell=0.8|-
+STEP 16.5|Doorbell=0.8|doorbell@0.8@15@2
+STEP 17.0|Doorbell=0.8|-
+STEP 17.5|Doorbell=0.8|-
+STEP 18.0|Doorbell=0.8|-
+STEP 18.5|Doorbell=0.8|-
+STEP 19.0|Doorbell=0.8|-
+STEP 19.5|Doorbell=0.8|-
+CASE enfriamiento_critica|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Smoke detector, smoke alarm=0.9|fire_alarm@0.9@1@4
+STEP 0.5|Smoke detector, smoke alarm=0.9|-
+STEP 1.0|Smoke detector, smoke alarm=0.9|-
+STEP 1.5|Smoke detector, smoke alarm=0.9|-
+STEP 2.0|Smoke detector, smoke alarm=0.9|-
+STEP 2.5|Smoke detector, smoke alarm=0.9|-
+STEP 3.0|Smoke detector, smoke alarm=0.9|-
+STEP 3.5|Smoke detector, smoke alarm=0.9|-
+STEP 4.0|Smoke detector, smoke alarm=0.9|-
+STEP 4.5|Smoke detector, smoke alarm=0.9|-
+STEP 5.0|Smoke detector, smoke alarm=0.9|fire_alarm@0.9@10@4
+STEP 5.5|Smoke detector, smoke alarm=0.9|-
+STEP 6.0|Smoke detector, smoke alarm=0.9|-
+STEP 6.5|Smoke detector, smoke alarm=0.9|-
+STEP 7.0|Smoke detector, smoke alarm=0.9|-
+STEP 7.5|Smoke detector, smoke alarm=0.9|-
+STEP 8.0|Smoke detector, smoke alarm=0.9|-
+STEP 8.5|Smoke detector, smoke alarm=0.9|-
+STEP 9.0|Smoke detector, smoke alarm=0.9|-
+STEP 9.5|Smoke detector, smoke alarm=0.9|-
+STEP 10.0|Smoke detector, smoke alarm=0.9|fire_alarm@0.9@10@4
+STEP 10.5|Smoke detector, smoke alarm=0.9|-
+STEP 11.0|Smoke detector, smoke alarm=0.9|-
+STEP 11.5|Smoke detector, smoke alarm=0.9|-
+CASE mayusculas_en_etiquetas|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|DOORBELL=0.8|-
+STEP 0.5|doorbell=0.8|doorbell@0.8@1@2
+CASE etiquetas_desconocidas|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Violin=0.9|-
+STEP 0.5|Violin=0.9|-
+CASE silencio_largo|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|-|-
+STEP 0.5|-|-
+STEP 1.0|-|-
+STEP 1.5|-|-
+STEP 2.0|-|-
+STEP 2.5|-|-
+STEP 3.0|-|-
+STEP 3.5|-|-
+STEP 4.0|-|-
+STEP 4.5|-|-
+CASE rival_sirena_tapa_alarma|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Alarm=0.5;Siren=0.45|-
+STEP 0.5|Alarm=0.5;Siren=0.45|-
+CASE rival_debil_no_tapa|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Alarm=0.5;Siren=0.25|-
+STEP 0.5|Alarm=0.5;Siren=0.25|alarm@0.5@1@3
+CASE rival_justo_en_el_limite|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Telephone=0.5;Alarm clock=0.3|-
+STEP 0.5|Telephone=0.5;Alarm clock=0.3|alarm@0.3@1@3
+CASE vidrio_vs_agua|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Glass=0.6;Pour=0.5|-
+STEP 0.5|Glass=0.6;Liquid=0.1|glass_break@0.6@1@3
+CASE explosion_vs_trueno|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Explosion=0.9;Thunder=0.8|-
+STEP 0.5|Explosion=0.9|explosion@0.9@1@3
+CASE todas_las_nuevas|0.5|2|3|-|-|-
+STEP 0.0|Explosion=0.95;Screaming=0.8;Water tap, faucet=0.6;Boiling=0.7;Microwave oven=0.7;Reversing beeps=0.7;Thunder=0.8;Meow=0.9;Fire=0.5;Speech=0.95|-
+STEP 0.5|Explosion=0.95;Screaming=0.8;Water tap, faucet=0.6;Boiling=0.7;Microwave oven=0.7;Reversing beeps=0.7;Thunder=0.8;Meow=0.9;Fire=0.5;Speech=0.95|scream@0.8@1@3;reversing@0.7@1@2;cat@0.9@1@1;thunder@0.8@1@1
+STEP 1.0|Explosion=0.95;Screaming=0.8;Water tap, faucet=0.6;Boiling=0.7;Microwave oven=0.7;Reversing beeps=0.7;Thunder=0.8;Meow=0.9;Fire=0.5;Speech=0.95|boiling@0.7@1@2;water@0.6@1@2;speech@0.95@1@1
+STEP 1.5|Explosion=0.95;Screaming=0.8;Water tap, faucet=0.6;Boiling=0.7;Microwave oven=0.7;Reversing beeps=0.7;Thunder=0.8;Meow=0.9;Fire=0.5;Speech=0.95|-
+STEP 2.0|Explosion=0.95;Screaming=0.8;Water tap, faucet=0.6;Boiling=0.7;Microwave oven=0.7;Reversing beeps=0.7;Thunder=0.8;Meow=0.9;Fire=0.5;Speech=0.95|-
+STEP 2.5|Explosion=0.95;Screaming=0.8;Water tap, faucet=0.6;Boiling=0.7;Microwave oven=0.7;Reversing beeps=0.7;Thunder=0.8;Meow=0.9;Fire=0.5;Speech=0.95|-
+STEP 3.0|Explosion=0.95;Screaming=0.8;Water tap, faucet=0.6;Boiling=0.7;Microwave oven=0.7;Reversing beeps=0.7;Thunder=0.8;Meow=0.9;Fire=0.5;Speech=0.95|-
+STEP 3.5|Explosion=0.95;Screaming=0.8;Water tap, faucet=0.6;Boiling=0.7;Microwave oven=0.7;Reversing beeps=0.7;Thunder=0.8;Meow=0.9;Fire=0.5;Speech=0.95|-
+CASE nuevas_apagadas_por_defecto|0.5|2|3|thunder,cat,fire,speech|-|-
+STEP 0.0|Fire=0.5;Speech=0.95|-
+STEP 0.5|Fire=0.5;Speech=0.95|-
+STEP 1.0|Fire=0.5;Speech=0.95|-
+STEP 1.5|Fire=0.5;Speech=0.95|-
+STEP 2.0|Fire=0.5;Speech=0.95|-
+STEP 2.5|Fire=0.5;Speech=0.95|-
+CASE categorias_nuevas|0.5|2|3|-|-|-
+STEP 0.0|Water tap, faucet=0.5;Speech=0.9;Crackle=0.3;Reversing beeps=0.6;Meow=0.8|-
+STEP 0.5|Water tap, faucet=0.5;Speech=0.9;Crackle=0.3;Reversing beeps=0.6;Meow=0.8|reversing@0.6@1@2;cat@0.8@1@1
+STEP 1.0|Water tap, faucet=0.5;Speech=0.9;Crackle=0.3;Reversing beeps=0.6;Meow=0.8|fire@0.3@1@3;water@0.5@1@2;speech@0.9@1@1
+STEP 1.5|Water tap, faucet=0.5;Speech=0.9;Crackle=0.3;Reversing beeps=0.6;Meow=0.8|-
+STEP 2.0|Water tap, faucet=0.5;Speech=0.9;Crackle=0.3;Reversing beeps=0.6;Meow=0.8|-
+STEP 2.5|Water tap, faucet=0.5;Speech=0.9;Crackle=0.3;Reversing beeps=0.6;Meow=0.8|-
+CASE aleatorio_00|0.75|1|1|-|fire:1|-
+STEP 0.0|Crying, sobbing=0.05|-
+STEP 0.5|-|-
+STEP 1.0|Typing=0.3;Reversing beeps=0.2;Toothbrush=0.3;Rain=0.2|-
+STEP 1.5|Ringtone=0.9;Ding-dong=0.2;Beep, bleep=0.2|phone@0.9@1@2
+STEP 4.0|Baby cry, infant cry=0.2;Drip=0.4;Steam whistle=0.9|baby_cry@0.2@1@3
+STEP 4.5|Ding-dong=0.35|doorbell@0.35@1@2
+STEP 5.5|Yip=0.2;Alarm clock=0.05;Shout=0.45|scream@0.45@1@3
+STEP 6.0|Rain on surface=0.05;Yell=0.2;Insect=0.9;Child speech, kid speaking=0.3|-
+STEP 6.5|Cricket=0.45;Change ringing (campanology)=0.2;Ambulance (siren)=0.3|-
+STEP 7.0|Baby cry, infant cry=0.4;Meow=0.05|-
+STEP 7.5|Cheering=0.4|-
+CASE aleatorio_01|0.75|1|1|scream,reversing|-|-
+STEP 0.0|-|-
+STEP 1.0|Child speech, kid speaking=0.9;Pig=0.4;Sink (filling or washing)=0.4|-
+STEP 1.5|Meow=0.6|-
+STEP 2.0|Buzzer=0.4;Ringtone=0.35;Insect=0.45|phone@0.35@1@2
+STEP 2.5|Chicken, rooster=0.45;Thunder=0.9;Drip=0.2;Cheering=0.2|thunder@0.9@1@1
+STEP 3.5|Bark=0.4|-
+STEP 4.0|Shatter=0.2|glass_break@0.2@1@3
+STEP 4.5|Pour=0.2|-
+STEP 7.0|Bellow=0.6|-
+STEP 7.5|-|-
+STEP 8.5|Pour=0.35|-
+STEP 9.0|Shout=0.6|-
+STEP 9.5|Crackle=0.45;Fill (with liquid)=0.3;Bathtub (filling or washing)=0.9|-
+STEP 12.0|Firecracker=0.3;Caterwaul=0.05|-
+STEP 14.5|Change ringing (campanology)=0.2|-
+STEP 15.0|Air horn, truck horn=0.05|-
+STEP 15.5|Cricket=0.05|-
+STEP 16.5|Fire engine, fire truck (siren)=0.6;Crackle=0.4|siren@0.6@1@3
+STEP 19.0|Fill (with liquid)=0.3;Microwave oven=0.2;Fire alarm=0.4;Telephone bell ringing=0.4|fire_alarm@0.4@1@4;phone@0.4@1@2
+STEP 20.0|Telephone=0.2;Electric toothbrush=0.6|-
+STEP 20.5|Fill (with liquid)=0.6|-
+STEP 21.0|Pig=0.35|-
+STEP 22.0|Insect=0.4|-
+CASE aleatorio_02|0.0|4|4|car_horn,boiling|-|-
+STEP 0.0|Vehicle horn, car horn, honking=0.3;Reversing beeps=0.4|-
+STEP 2.5|Water tap, faucet=0.45|-
+STEP 3.0|Sink (filling or washing)=0.9|-
+STEP 4.0|Ambulance (siren)=0.05;Rain=0.45;Yell=0.9;Buzzer=0.2|-
+STEP 4.5|Firecracker=0.4;Frying (food)=0.45;Explosion=0.4|-
+STEP 7.0|Shout=0.4|-
+STEP 7.5|Toot=0.45;Crackle=0.45;Fireworks=0.9|-
+STEP 8.0|-|-
+STEP 10.5|Thunder=0.35;Splash, splatter=0.4;Car alarm=0.45|-
+STEP 11.0|-|-
+STEP 12.0|-|-
+STEP 12.5|Yip=0.3|-
+STEP 13.0|Glass=0.2;Narration, monologue=0.4;Shout=0.4|-
+CASE aleatorio_03|1.0|1|2|thunder|doorbell:3|-
+STEP 0.0|Screaming=0.2;Caterwaul=0.3|-
+STEP 2.5|Child speech, kid speaking=0.6|-
+STEP 3.0|Steam whistle=0.9|-
+STEP 3.5|Beep, bleep=0.45|appliance@0.45@1@1
+STEP 4.5|-|-
+STEP 7.0|Bellow=0.35;Fire alarm=0.45;Crumpling, crinkling=0.6|fire_alarm@0.45@1@4;scream@0.35@1@3
+STEP 9.5|Bark=0.9;Ambulance (siren)=0.2|dog_bark@0.9@1@1
+STEP 10.0|Fireworks=0.9;Change ringing (campanology)=0.35|explosion@0.9@1@3
+STEP 10.5|Glass=0.3;Thunderstorm=0.2;Howl=0.05;Meow=0.35|glass_break@0.3@1@3
+STEP 11.0|Typing=0.3;Splash, splatter=0.4;Change ringing (campanology)=0.05|-
+STEP 13.5|Gunshot, gunfire=0.45;Toilet flush=0.4|-
+STEP 14.5|Howl=0.4;Crumpling, crinkling=0.05|-
+STEP 15.0|Drip=0.05;Car alarm=0.35;Speech=0.45|alarm@0.35@1@3
+CASE aleatorio_04|0.25|2|3|scream|-|-
+STEP 0.0|Water=0.05;Children shouting=0.6;Pour=0.35;Child speech, kid speaking=0.35|-
+STEP 1.0|Children shouting=0.45|-
+STEP 3.5|Siren=0.9;Ringtone=0.9|-
+STEP 6.0|Howl=0.2;Typing=0.6|-
+STEP 8.5|Buzzer=0.9|-
+STEP 9.5|-|-
+STEP 12.0|Cat=0.2;Dog=0.45;Crying, sobbing=0.6|-
+STEP 12.5|Sink (filling or washing)=0.35;Glass=0.9;Liquid=0.9;Splash, splatter=0.45|-
+STEP 13.5|Buzzer=0.2;Speech=0.2;Rain=0.35|-
+STEP 14.0|Firecracker=0.4;Children shouting=0.35;Insect=0.4|-
+STEP 14.5|Yell=0.45|-
+STEP 17.0|-|-
+STEP 17.5|-|-
+STEP 18.0|Fire engine, fire truck (siren)=0.4;Fireworks=0.6|-
+STEP 20.5|Child speech, kid speaking=0.4;Insect=0.4;Laughter=0.45;Alarm=0.35|-
+STEP 21.0|Toothbrush=0.9|-
+STEP 23.5|Meow=0.45;Shatter=0.4|glass_break@0.4@1@3
+STEP 24.5|Doorbell=0.9;Telephone bell ringing=0.45|-
+STEP 25.0|Chicken, rooster=0.3|-
+STEP 26.0|Artillery fire=0.35|-
+STEP 28.5|Glass=0.35;Vehicle horn, car horn, honking=0.6;Speech=0.9|-
+STEP 29.0|Liquid=0.35;Beep, bleep=0.6;Bellow=0.9|-
+STEP 30.0|Fill (with liquid)=0.45|-
+STEP 32.5|Police car (siren)=0.4;Yell=0.05;Beep, bleep=0.3|-
+STEP 33.0|Insect=0.6|-
+STEP 33.5|Caterwaul=0.9;Fill (with liquid)=0.45;Breaking=0.3|-
+STEP 34.0|Rain on surface=0.45;Electric toothbrush=0.3|-
+STEP 34.5|Crumpling, crinkling=0.35;Pig=0.2|-
+STEP 35.0|Vehicle horn, car horn, honking=0.4|-
+STEP 35.5|Cricket=0.3;Conversation=0.35|-
+CASE aleatorio_05|1.0|3|4|-|-|-
+STEP 0.0|Crowing, cock-a-doodle-doo=0.9;Splash, splatter=0.35;Alarm clock=0.05;Gunshot, gunfire=0.6|explosion@0.6@1@3
+STEP 1.0|Meow=0.35;Firecracker=0.9|-
+STEP 1.5|Thunderstorm=0.05;Alarm clock=0.4|-
+STEP 4.0|-|-
+STEP 5.0|Ding-dong=0.35;Laughter=0.05;Meow=0.6|-
+STEP 6.0|-|-
+STEP 7.0|Children shouting=0.2|-
+STEP 7.5|Crumpling, crinkling=0.2|-
+STEP 10.0|Artillery fire=0.4;Cat=0.05|-
+STEP 10.5|Bathtub (filling or washing)=0.05;Electric toothbrush=0.05;Sink (filling or washing)=0.6|-
+STEP 11.5|-|-
+STEP 12.0|Crumpling, crinkling=0.9|-
+STEP 14.5|-|-
+STEP 15.0|Police car (siren)=0.9|-
+CASE aleatorio_06|0.5|2|2|car_horn,thunder|-|-
+STEP 0.0|Vehicle horn, car horn, honking=0.35|-
+STEP 0.5|Artillery fire=0.9;Water tap, faucet=0.05;Fire=0.6;Vehicle horn, car horn, honking=0.3|explosion@0.9@1@3
+STEP 1.5|Fireworks=0.2;Typing=0.6;Emergency vehicle=0.45;Breaking=0.05|-
+STEP 2.5|Siren=0.6;Church bell=0.2|-
+STEP 5.0|Firecracker=0.35;Water tap, faucet=0.2;Thunderstorm=0.6|-
+STEP 5.5|Shout=0.3|-
+STEP 6.0|Water=0.4;Firecracker=0.2;Toothbrush=0.2;Reversing beeps=0.9|-
+STEP 8.5|-|-
+STEP 9.0|-|-
+STEP 11.5|Cricket=0.9;Buzzer=0.3;Yip=0.05|-
+STEP 12.0|Thunder=0.05;Liquid=0.45;Fire=0.45|-
+STEP 12.5|-|-
+STEP 15.0|Breaking=0.4|glass_break@0.4@1@3
+STEP 15.5|-|-
+STEP 16.0|-|-
+STEP 16.5|Toothbrush=0.6;Frying (food)=0.05;Typing=0.6|-
+STEP 17.5|-|-
+STEP 18.0|-|-
+STEP 18.5|Firecracker=0.05;Glass=0.3;Knock=0.3;Breaking=0.9|-
+STEP 19.0|Cat=0.3;Breaking=0.05;Bathtub (filling or washing)=0.45;Drip=0.9|-
+STEP 21.5|-|-
+STEP 24.0|Gunshot, gunfire=0.6;Alarm clock=0.45|-
+STEP 24.5|Child speech, kid speaking=0.35;Typing=0.6;Telephone bell ringing=0.3|-
+STEP 25.5|Screaming=0.9;Water tap, faucet=0.6;Caterwaul=0.4;Insect=0.4|-
+STEP 26.0|Glass=0.3|glass_break@0.3@2@3
+STEP 26.5|Fire=0.3;Ding-dong=0.3;Explosion=0.9|explosion@0.9@1@3
+STEP 27.0|Meow=0.45|-
+STEP 27.5|Walk, footsteps=0.05|-
+CASE aleatorio_07|0.0|2|2|dog_bark|-|-
+STEP 0.0|Emergency vehicle=0.6;Fire alarm=0.4;Steam whistle=0.9;Knock=0.05|-
+STEP 2.5|Toothbrush=0.45;Firecracker=0.2;Dog=0.6;Civil defense siren=0.45|-
+STEP 3.0|Explosion=0.6;Knock=0.4|-
+STEP 3.5|Toot=0.45;Child speech, kid speaking=0.35;Pour=0.3;Telephone=0.05|-
+STEP 4.5|Pour=0.3;Thunder=0.35;Vehicle horn, car horn, honking=0.6|car_horn@0.6@1@2
+STEP 5.0|Machine gun=0.4|-
+STEP 5.5|Steam whistle=0.9|-
+STEP 6.0|Car alarm=0.4;Vehicle horn, car horn, honking=0.3;Child speech, kid speaking=0.6;Steam whistle=0.9|-
+STEP 6.5|Police car (siren)=0.2|-
+STEP 7.0|Pour=0.05;Ringtone=0.05;Yip=0.4|-
+STEP 7.5|Cat=0.2;Machine gun=0.35|-
+STEP 8.0|Howl=0.4|-
+STEP 8.5|Smoke detector, smoke alarm=0.05;Narration, monologue=0.35;Rain on surface=0.9|-
+STEP 9.5|-|-
+STEP 10.0|Bark=0.3;Cap gun=0.3;Breaking=0.2|-
+STEP 11.0|Buzzer=0.05|-
+STEP 11.5|Caterwaul=0.45|-
+STEP 12.5|Toothbrush=0.6|-
+STEP 13.0|Gunshot, gunfire=0.45;Police car (siren)=0.05;Crumpling, crinkling=0.35;Beep, bleep=0.4|-
+STEP 14.0|Howl=0.9;Yip=0.4;Siren=0.4|-
+STEP 14.5|Fire alarm=0.05|-
+STEP 15.0|Shout=0.45|-
+STEP 17.5|Pour=0.2|-
+STEP 18.5|-|-
+STEP 19.0|Meow=0.3;Sink (filling or washing)=0.6;Buzzer=0.4;Fire engine, fire truck (siren)=0.9|-
+STEP 19.5|Air horn, truck horn=0.05;Machine gun=0.35|-
+STEP 22.0|Steam whistle=0.2;Beep, bleep=0.45;Thunder=0.45|-
+STEP 23.0|-|-
+CASE aleatorio_08|0.0|1|1|-|-|-
+STEP 0.0|Shatter=0.35|-
+STEP 0.5|Yell=0.2|-
+STEP 1.0|Toothbrush=0.45;Explosion=0.6;Firecracker=0.9;Yip=0.05|-
+STEP 2.0|Speech=0.35;Fire engine, fire truck (siren)=0.35|-
+STEP 2.5|Alarm=0.6|alarm@0.6@1@3
+STEP 5.0|Ambulance (siren)=0.6;Rain=0.05;Air horn, truck horn=0.05;Drip=0.6|-
+STEP 6.0|Boiling=0.9|-
+STEP 6.5|Artillery fire=0.2;Crumpling, crinkling=0.4;Vehicle horn, car horn, honking=0.05|-
+STEP 7.0|Toot=0.05;Liquid=0.35;Knock=0.3;Splash, splatter=0.2|-
+STEP 7.5|-|-
+STEP 10.0|-|-
+STEP 10.5|-|-
+STEP 11.5|-|-
+STEP 12.0|Water=0.35;Laughter=0.45|-
+STEP 14.5|Bathtub (filling or washing)=0.05|-
+STEP 15.5|Machine gun=0.35;Pig=0.9;Yell=0.9|scream@0.9@1@3
+STEP 18.0|Gunshot, gunfire=0.45;Shatter=0.4;Walk, footsteps=0.9;Telephone bell ringing=0.2|-
+STEP 20.5|Ringtone=0.45|-
+STEP 21.5|Buzzer=0.3|-
+STEP 22.0|-|-
+CASE aleatorio_09|0.75|2|3|thunder,fire|-|-
+STEP 0.0|Thunder=0.9;Splash, splatter=0.45;Baby cry, infant cry=0.9|-
+STEP 2.5|-|-
+STEP 5.0|-|-
+STEP 5.5|-|-
+STEP 6.0|-|-
+STEP 6.5|Laughter=0.45;Gunshot, gunfire=0.2|-
+STEP 7.0|Conversation=0.45;Toilet flush=0.45;Speech=0.4;Caterwaul=0.9|-
+STEP 7.5|Rain=0.05;Baby cry, infant cry=0.35;Microwave oven=0.2|-
+STEP 8.0|Doorbell=0.6|-
+STEP 10.5|Explosion=0.9|explosion@0.9@1@3
+CASE aleatorio_10|1.0|1|1|-|-|-
+STEP 0.0|Cap gun=0.9;Ringtone=0.6;Yip=0.4|phone@0.6@1@2;dog_bark@0.4@1@1
+STEP 0.5|-|-
+STEP 1.5|Artillery fire=0.4|-
+STEP 2.0|Doorbell=0.45;Screaming=0.35|scream@0.35@1@3;doorbell@0.45@1@2
+STEP 2.5|Siren=0.2;Speech=0.6|-
+STEP 3.0|-|-
+STEP 3.5|-|-
+STEP 6.0|Knock=0.3;Fill (with liquid)=0.35;Ding-dong=0.35;Laughter=0.3|knock@0.3@1@2
+STEP 6.5|-|-
+STEP 7.0|Electric toothbrush=0.35|-
+STEP 7.5|-|-
+STEP 10.0|Explosion=0.9;Knock=0.35;Fire alarm=0.3|fire_alarm@0.3@1@4;explosion@0.9@1@3
+STEP 10.5|Narration, monologue=0.45;Screaming=0.3;Caterwaul=0.3|-
+STEP 11.5|Firecracker=0.3;Frying (food)=0.35|-
+STEP 12.0|-|-
+STEP 12.5|Gunshot, gunfire=0.4;Reversing beeps=0.35;Walk, footsteps=0.6|reversing@0.35@1@2
+STEP 13.0|Laughter=0.6|-
+STEP 14.0|Civil defense siren=0.45|siren@0.45@1@3
+STEP 14.5|Caterwaul=0.3|-
+STEP 15.5|Speech=0.9|-
+STEP 16.0|Ding-dong=0.6;Laughter=0.2|doorbell@0.6@2@2
+STEP 16.5|Fire=0.05|-
+CASE aleatorio_11|0.0|1|1|-|-|-
+STEP 0.0|Church bell=0.2|-
+STEP 2.5|-|-
+STEP 3.0|Thunder=0.05|-
+STEP 3.5|Caterwaul=0.9|-
+STEP 4.5|Breaking=0.2;Microwave oven=0.9;Pig=0.3|appliance@0.9@1@1
+STEP 5.5|Sink (filling or washing)=0.05;Caterwaul=0.35;Frying (food)=0.35;Steam whistle=0.05|-
+STEP 6.0|Glass=0.3|-
+STEP 6.5|Baby cry, infant cry=0.3|-
+STEP 7.0|-|-
+STEP 7.5|Walk, footsteps=0.6|-
+STEP 8.0|-|-
+STEP 8.5|Vehicle horn, car horn, honking=0.45|car_horn@0.45@1@2
+STEP 9.5|Belly laugh=0.05|-
+STEP 10.0|Smoke detector, smoke alarm=0.05|-
+STEP 12.5|Breaking=0.6|glass_break@0.6@1@3
+CASE aleatorio_12|1.0|3|3|fire|-|-
+STEP 0.0|Fill (with liquid)=0.3;Fire alarm=0.2|fire_alarm@0.2@1@4
+STEP 2.5|Glass=0.4;Toilet flush=0.6;Police car (siren)=0.9;Boiling=0.35|-
+STEP 3.0|Cricket=0.4;Laughter=0.4;Police car (siren)=0.2|-
+STEP 3.5|Howl=0.4;Breaking=0.9|glass_break@0.9@1@3
+STEP 4.0|Breaking=0.9|-
+STEP 4.5|Emergency vehicle=0.45;Toot=0.9;Walk, footsteps=0.3|-
+STEP 5.0|Steam whistle=0.45;Bark=0.45;Insect=0.05|-
+STEP 5.5|Electric toothbrush=0.35;Walk, footsteps=0.9;Rain=0.05|-
+STEP 6.0|Buzzer=0.45;Thunderstorm=0.2|-
+CASE aleatorio_13|0.5|2|3|dog_bark,knock|-|-
+STEP 0.0|Howl=0.6|-
+STEP 1.0|Crying, sobbing=0.3|-
+STEP 2.0|-|-
+STEP 2.5|Emergency vehicle=0.4;Sink (filling or washing)=0.45|-
+STEP 5.0|Electric toothbrush=0.6;Speech=0.3;Gunshot, gunfire=0.4;Shatter=0.3|glass_break@0.3@1@3
+STEP 5.5|Ambulance (siren)=0.2|-
+STEP 6.0|Thunderstorm=0.05|-
+STEP 6.5|Toothbrush=0.9|-
+STEP 9.0|Firecracker=0.05;Reversing beeps=0.3;Microwave oven=0.6;Crying, sobbing=0.6|-
+STEP 11.5|Doorbell=0.45;Yell=0.2|-
+STEP 12.5|Alarm clock=0.4|-
+STEP 13.5|-|-
+STEP 16.0|Reversing beeps=0.3;Bellow=0.9;Electric toothbrush=0.4|-
+STEP 16.5|-|-
+STEP 17.5|Water tap, faucet=0.05;Bathtub (filling or washing)=0.45|-
+STEP 18.0|-|-
+STEP 18.5|Glass=0.3;Crowing, cock-a-doodle-doo=0.6;Cap gun=0.35;Laughter=0.6|glass_break@0.3@1@3
+STEP 21.0|Doorbell=0.9;Baby cry, infant cry=0.9|-
+STEP 23.5|Artillery fire=0.6|-
+STEP 24.0|Pig=0.4;Change ringing (campanology)=0.35;Bellow=0.6;Yell=0.35|-
+STEP 25.0|Ambulance (siren)=0.35|-
+STEP 25.5|Firecracker=0.4|-
+STEP 26.0|Howl=0.3;Crying, sobbing=0.4;Steam whistle=0.05;Typing=0.45|-
+STEP 26.5|Telephone bell ringing=0.3|-
+STEP 27.0|-|-
+STEP 27.5|Crowing, cock-a-doodle-doo=0.3|-
+STEP 28.0|-|-
+CASE aleatorio_14|0.75|1|3|alarm|-|-
+STEP 0.0|Dog=0.45;Frying (food)=0.9|-
+STEP 0.5|-|-
+STEP 1.5|Drip=0.9;Alarm clock=0.4;Crowing, cock-a-doodle-doo=0.05;Rain=0.4|-
+STEP 4.0|Typing=0.35|-
+STEP 5.0|Electric toothbrush=0.05;Fire=0.3|-
+STEP 7.5|-|-
+STEP 8.0|-|-
+STEP 8.5|Baby cry, infant cry=0.45;Insect=0.4;Thunderstorm=0.9|baby_cry@0.45@1@3;thunder@0.9@1@1
+STEP 9.0|Siren=0.6|siren@0.6@1@3
+STEP 11.5|-|-
+STEP 12.5|Speech=0.2|-
+STEP 13.0|Meow=0.2;Firecracker=0.2;Caterwaul=0.9;Bellow=0.45|scream@0.45@1@3;cat@0.9@1@1
+STEP 14.0|Smoke detector, smoke alarm=0.35|fire_alarm@0.35@1@4
+STEP 14.5|Doorbell=0.35|doorbell@0.35@1@2
+STEP 15.0|Caterwaul=0.2|-
+STEP 17.5|Alarm clock=0.3;Screaming=0.4;Narration, monologue=0.6;Ding-dong=0.6|-
+STEP 18.0|Cheering=0.45;Glass=0.4;Shout=0.3|glass_break@0.4@1@3
+STEP 18.5|Bark=0.2;Explosion=0.05|-
+STEP 21.0|Microwave oven=0.35|appliance@0.35@1@1
+STEP 21.5|Change ringing (campanology)=0.2;Toothbrush=0.9|-
+STEP 24.0|Screaming=0.2|-
+STEP 25.0|-|-
+STEP 25.5|Typing=0.3;Caterwaul=0.4;Car alarm=0.6|-
+STEP 26.0|Conversation=0.2;Insect=0.05;Artillery fire=0.2|-
+STEP 27.0|Narration, monologue=0.6;Electric toothbrush=0.4|-
+STEP 29.5|Children shouting=0.3|-
+STEP 30.0|Cricket=0.35|-
+STEP 32.5|Buzzer=0.2|-
+STEP 35.0|Rain=0.45|-
+STEP 36.0|Microwave oven=0.05|-
+CASE aleatorio_15|0.5|1|3|-|-|-
+STEP 0.0|Bark=0.4;Thunderstorm=0.45;Artillery fire=0.9;Alarm clock=0.3|explosion@0.9@1@3;alarm@0.3@1@3
+STEP 0.5|Howl=0.2|-
+STEP 1.0|-|-
+STEP 3.5|Police car (siren)=0.35;Fire engine, fire truck (siren)=0.05;Explosion=0.3;Narration, monologue=0.3|-
+STEP 6.0|Electric toothbrush=0.35;Air horn, truck horn=0.2|-
+STEP 6.5|Water=0.6;Ding-dong=0.9|doorbell@0.9@1@2
+STEP 7.5|-|-
+STEP 8.0|Water=0.45;Vehicle horn, car horn, honking=0.4;Buzzer=0.4;Cap gun=0.9|alarm@0.4@1@3;car_horn@0.4@1@2
+STEP 8.5|Fill (with liquid)=0.4;Water tap, faucet=0.3;Beep, bleep=0.45|appliance@0.45@1@1
+STEP 11.0|Ambulance (siren)=0.05;Howl=0.9;Beep, bleep=0.4;Baby cry, infant cry=0.05|dog_bark@0.9@1@1
+STEP 11.5|-|-
+STEP 12.5|Crackle=0.3|-
+STEP 13.0|Cheering=0.2;Baby cry, infant cry=0.35;Bathtub (filling or washing)=0.2;Reversing beeps=0.4|baby_cry@0.35@1@3;reversing@0.4@1@2
+STEP 13.5|Emergency vehicle=0.05|-
+STEP 14.0|Bellow=0.35;Cat=0.2|-
+STEP 15.0|-|-
+STEP 16.0|Rain=0.3;Machine gun=0.35;Firecracker=0.45;Conversation=0.2|-
+STEP 16.5|Glass=0.9|glass_break@0.9@1@3
+STEP 17.5|Fill (with liquid)=0.2;Explosion=0.3;Laughter=0.4|-
+STEP 20.0|Emergency vehicle=0.6;Water=0.35;Thunder=0.35|siren@0.6@1@3
+STEP 21.0|Cricket=0.45;Drip=0.45;Siren=0.35|-
+STEP 21.5|Electric toothbrush=0.35|-
+STEP 24.0|Emergency vehicle=0.2|-
+STEP 26.5|Ringtone=0.35;Alarm clock=0.6;Bellow=0.05|alarm@0.6@1@3
+STEP 29.0|Frying (food)=0.3|-
+STEP 30.0|Smoke detector, smoke alarm=0.4;Telephone bell ringing=0.2;Vehicle horn, car horn, honking=0.45;Buzzer=0.05|fire_alarm@0.4@1@4;car_horn@0.45@1@2
+STEP 30.5|Fire=0.35;Fire engine, fire truck (siren)=0.35;Cat=0.45|-
+STEP 31.5|Howl=0.6|dog_bark@0.6@1@1
+STEP 32.0|Bark=0.2;Laughter=0.2;Thunder=0.9;Sink (filling or washing)=0.3|thunder@0.9@1@1
+STEP 32.5|Pig=0.4;Shout=0.9;Chicken, rooster=0.4|scream@0.9@1@3
+CASE aleatorio_16|0.5|1|1|-|-|-
+STEP 0.0|Steam whistle=0.35;Laughter=0.9;Insect=0.05;Bark=0.05|-
+STEP 0.5|Knock=0.2;Crumpling, crinkling=0.2;Meow=0.05|-
+STEP 1.0|Fire=0.9;Steam whistle=0.6;Bark=0.3;Civil defense siren=0.3|-
+STEP 1.5|Crying, sobbing=0.45|baby_cry@0.45@1@3
+STEP 2.0|-|-
+STEP 4.5|Cheering=0.35|-
+STEP 5.5|Alarm clock=0.35;Crying, sobbing=0.05;Buzzer=0.9|alarm@0.9@1@3
+STEP 8.0|Steam whistle=0.9|-
+STEP 10.5|Explosion=0.35|-
+STEP 11.0|Telephone=0.05|-
+STEP 11.5|Walk, footsteps=0.6;Drip=0.4|-
+STEP 14.0|Bellow=0.9;Doorbell=0.3;Screaming=0.4;Child speech, kid speaking=0.45|scream@0.9@1@3
+STEP 14.5|Fire engine, fire truck (siren)=0.3|-
+STEP 15.0|Crackle=0.9|-
+STEP 17.5|-|-
+STEP 18.0|Insect=0.6;Gunshot, gunfire=0.9|explosion@0.9@1@3
+STEP 18.5|Pour=0.35|-
+STEP 19.5|Conversation=0.45;Alarm=0.9;Cheering=0.2|alarm@0.9@1@3
+STEP 20.5|Speech=0.2;Caterwaul=0.3;Knock=0.35;Siren=0.6|siren@0.6@1@3;knock@0.35@1@2
+STEP 21.0|-|-
+STEP 21.5|Baby cry, infant cry=0.3;Pig=0.9;Narration, monologue=0.35;Fire=0.2|baby_cry@0.3@1@3
+STEP 22.0|Howl=0.6;Crumpling, crinkling=0.3;Smoke detector, smoke alarm=0.45|fire_alarm@0.45@1@4;dog_bark@0.6@1@1
+STEP 22.5|Crackle=0.45;Fire=0.3|-
+STEP 25.0|-|-
+STEP 27.5|Baby cry, infant cry=0.45;Buzzer=0.35;Car alarm=0.45;Children shouting=0.3|alarm@0.45@1@3
+CASE aleatorio_17|0.5|1|1|-|-|-
+STEP 0.0|Fire=0.45;Bark=0.45;Rain=0.05|-
+STEP 0.5|Baby cry, infant cry=0.4;Drip=0.3|baby_cry@0.4@1@3
+STEP 3.0|Rain on surface=0.2;Caterwaul=0.4;Alarm clock=0.35;Breaking=0.6|glass_break@0.6@1@3;alarm@0.35@1@3
+STEP 3.5|Walk, footsteps=0.05;Breaking=0.3;Crackle=0.05|-
+STEP 4.5|Water tap, faucet=0.4|-
+STEP 5.0|Crackle=0.2;Meow=0.2;Cheering=0.3|-
+STEP 5.5|Liquid=0.6;Microwave oven=0.35|-
+STEP 6.5|Pig=0.3;Telephone=0.35;Cat=0.4|-
+STEP 7.0|Breaking=0.3;Ambulance (siren)=0.6;Baby cry, infant cry=0.4;Bark=0.2|siren@0.6@1@3
+STEP 7.5|Fill (with liquid)=0.05;Dog=0.2;Crackle=0.35;Walk, footsteps=0.2|-
+STEP 8.0|Knock=0.05;Yip=0.05|-
+STEP 8.5|Bellow=0.45;Child speech, kid speaking=0.2;Toilet flush=0.6|scream@0.45@1@3
+STEP 11.0|Conversation=0.45|-
+STEP 11.5|Alarm clock=0.6;Buzzer=0.35;Yell=0.45|alarm@0.6@1@3
+STEP 12.0|-|-
+STEP 12.5|Cat=0.6;Screaming=0.05;Ringtone=0.35|-
+STEP 15.0|Gunshot, gunfire=0.4|-
+STEP 15.5|Emergency vehicle=0.2;Shatter=0.6|glass_break@0.6@3@3
+STEP 16.0|Church bell=0.45;Fill (with liquid)=0.9|-
+STEP 17.0|Toot=0.45;Ding-dong=0.45;Car alarm=0.4;Machine gun=0.6|doorbell@0.45@1@2;car_horn@0.45@1@2
+STEP 17.5|Emergency vehicle=0.45;Baby cry, infant cry=0.3|baby_cry@0.3@2@3
+STEP 18.0|Typing=0.2;Drip=0.2;Crowing, cock-a-doodle-doo=0.9|-
+STEP 18.5|-|-
+STEP 19.5|Alarm=0.2;Police car (siren)=0.9;Speech=0.6;Bark=0.35|siren@0.9@1@3
+STEP 20.0|Church bell=0.4;Cheering=0.4;Ringtone=0.3;Breaking=0.6|-
+STEP 20.5|Water tap, faucet=0.9;Walk, footsteps=0.9;Smoke detector, smoke alarm=0.6;Electric toothbrush=0.3|fire_alarm@0.6@1@4
+STEP 21.5|Pig=0.9;Bellow=0.05;Air horn, truck horn=0.45|-
+STEP 22.0|-|-
+STEP 24.5|Fire=0.6|-
+STEP 25.5|Ding-dong=0.2|-
+CASE aleatorio_18|1.0|1|4|glass_break,explosion|-|-
+STEP 0.0|Reversing beeps=0.05|-
+STEP 0.5|Bark=0.3|-
+STEP 1.0|Typing=0.05;Children shouting=0.6;Crowing, cock-a-doodle-doo=0.9|scream@0.6@1@3
+STEP 2.0|Steam whistle=0.05;Police car (siren)=0.2;Walk, footsteps=0.05|-
+STEP 2.5|Vehicle horn, car horn, honking=0.3|car_horn@0.3@1@2
+STEP 5.0|Beep, bleep=0.9|appliance@0.9@1@1
+STEP 5.5|Child speech, kid speaking=0.6;Buzzer=0.35|alarm@0.35@1@3
+STEP 6.0|Artillery fire=0.4|-
+STEP 7.0|Fire=0.45|-
+STEP 7.5|-|-
+STEP 8.5|Water tap, faucet=0.35|-
+STEP 9.0|Gunshot, gunfire=0.3;Telephone bell ringing=0.4;Insect=0.2;Howl=0.3|phone@0.4@1@2
+STEP 9.5|Thunderstorm=0.05;Fire engine, fire truck (siren)=0.45;Pour=0.35;Toilet flush=0.9|siren@0.45@1@3
+STEP 12.0|Toot=0.35|car_horn@0.35@1@2
+STEP 14.5|Doorbell=0.6;Rain on surface=0.35;Children shouting=0.3|scream@0.3@1@3;doorbell@0.6@1@2
+CASE aleatorio_19|0.0|5|5|baby_cry|-|-
+STEP 0.0|Alarm clock=0.9;Church bell=0.6;Fire=0.35;Bark=0.2|-
+STEP 2.5|Baby cry, infant cry=0.6|-
+STEP 5.0|Cheering=0.9;Alarm=0.9;Pig=0.2|-
+STEP 5.5|Thunder=0.9;Fire engine, fire truck (siren)=0.4|-
+STEP 6.0|Ambulance (siren)=0.05;Reversing beeps=0.2|-
+STEP 8.5|Cap gun=0.2|-
+STEP 9.5|Speech=0.45;Liquid=0.6;Narration, monologue=0.6;Firecracker=0.9|-
+STEP 10.5|Pig=0.2|-
+STEP 11.0|-|-
+STEP 11.5|Shatter=0.35|-
+STEP 14.0|Fireworks=0.4;Children shouting=0.3;Reversing beeps=0.45;Explosion=0.35|-
+STEP 14.5|Walk, footsteps=0.4;Boiling=0.3|-
+STEP 17.0|Sink (filling or washing)=0.4;Ding-dong=0.2;Knock=0.4|-
+STEP 19.5|Sink (filling or washing)=0.9;Steam whistle=0.6;Fireworks=0.05;Ding-dong=0.35|-
+STEP 20.0|-|-
+STEP 22.5|Cheering=0.9;Cat=0.6;Telephone bell ringing=0.45;Cap gun=0.2|-
+STEP 23.0|Doorbell=0.45;Glass=0.45;Electric toothbrush=0.4|-
+STEP 24.0|Explosion=0.6;Siren=0.3|-
+STEP 26.5|Steam whistle=0.9;Fill (with liquid)=0.6|-
+STEP 27.0|Conversation=0.35;Microwave oven=0.35|-
+STEP 29.5|Alarm=0.05|-
+CASE aleatorio_20|1.0|3|4|speech|-|-
+STEP 0.0|Pour=0.9|-
+STEP 0.5|-|-
+STEP 1.0|Rain on surface=0.3|-
+STEP 1.5|-|-
+STEP 2.5|Electric toothbrush=0.4;Narration, monologue=0.35;Boiling=0.2|-
+STEP 3.0|Civil defense siren=0.6;Cricket=0.6;Breaking=0.35;Cat=0.45|glass_break@0.35@1@3
+STEP 5.5|Speech=0.45;Water=0.6;Thunder=0.9|-
+STEP 8.0|-|-
+STEP 9.0|-|-
+STEP 9.5|Typing=0.4|-
+STEP 10.0|-|-
+STEP 10.5|Breaking=0.05;Water=0.05;Child speech, kid speaking=0.9|-
+STEP 13.0|Fireworks=0.2|-
+STEP 14.0|-|-
+STEP 14.5|Chicken, rooster=0.3|-
+STEP 15.5|-|-
+STEP 16.0|Shatter=0.05;Cheering=0.9;Electric toothbrush=0.9;Boiling=0.9|-
+STEP 16.5|Thunderstorm=0.2|-
+STEP 17.0|Cat=0.6|-
+STEP 17.5|Microwave oven=0.35|-
+STEP 20.0|-|-
+STEP 20.5|Bellow=0.35;Alarm clock=0.35;Thunder=0.4;Child speech, kid speaking=0.2|-
+STEP 21.0|Siren=0.9|-
+STEP 21.5|Thunderstorm=0.2|-
+STEP 22.0|Fire engine, fire truck (siren)=0.05;Toot=0.3;Splash, splatter=0.45;Insect=0.2|-
+CASE aleatorio_21|0.25|2|3|scream,reversing|-|-
+STEP 0.0|Frying (food)=0.05;Smoke detector, smoke alarm=0.4|fire_alarm@0.4@1@4
+STEP 0.5|Crackle=0.35;Rain=0.9;Thunder=0.3|-
+STEP 1.0|Dog=0.05|-
+STEP 1.5|Toothbrush=0.45|-
+STEP 2.0|Baby cry, infant cry=0.3;Splash, splatter=0.6;Screaming=0.9;Vehicle horn, car horn, honking=0.4|-
+STEP 2.5|Water=0.9;Laughter=0.05|-
+STEP 3.5|Buzzer=0.4;Smoke detector, smoke alarm=0.05|-
+STEP 4.0|-|-
+STEP 5.0|Firecracker=0.6|-
+STEP 5.5|Toot=0.6;Rain on surface=0.05;Water=0.6;Civil defense siren=0.3|-
+STEP 8.0|Electric toothbrush=0.35|-
+STEP 8.5|Alarm clock=0.35;Liquid=0.9|-
+STEP 9.0|Pour=0.35|-
+STEP 9.5|Crackle=0.9;Glass=0.4;Pour=0.35;Walk, footsteps=0.6|-
+STEP 10.0|Cheering=0.6|-
+STEP 10.5|Toot=0.45|-
+STEP 13.0|Fire engine, fire truck (siren)=0.3;Insect=0.45;Laughter=0.2;Church bell=0.9|-
+STEP 15.5|Splash, splatter=0.4;Bellow=0.4|-
+STEP 16.0|Crumpling, crinkling=0.45;Alarm clock=0.4|-
+CASE aleatorio_22|1.0|1|5|siren,fire|-|-
+STEP 0.0|Change ringing (campanology)=0.2;Howl=0.45;Liquid=0.9|dog_bark@0.45@1@1
+STEP 1.0|-|-
+STEP 1.5|Bark=0.45;Reversing beeps=0.6;Cheering=0.6|reversing@0.6@1@2
+STEP 2.0|Smoke detector, smoke alarm=0.45;Crumpling, crinkling=0.45;Buzzer=0.35;Steam whistle=0.6|fire_alarm@0.45@1@4;alarm@0.35@1@3
+STEP 4.5|Fire=0.9;Reversing beeps=0.05|-
+STEP 5.0|-|-
+STEP 5.5|Fill (with liquid)=0.2;Knock=0.35;Telephone bell ringing=0.9|phone@0.9@1@2;knock@0.35@1@2
+STEP 6.0|-|-
+STEP 6.5|-|-
+CASE aleatorio_23|1.0|5|5|-|-|-
+STEP 0.0|Yell=0.4;Fill (with liquid)=0.2|-
+STEP 0.5|-|-
+STEP 1.0|Smoke detector, smoke alarm=0.45|fire_alarm@0.45@1@4
+STEP 3.5|Toilet flush=0.9|-
+STEP 4.0|Thunderstorm=0.6|-
+STEP 5.0|Shatter=0.3|glass_break@0.3@1@3
+STEP 5.5|Yip=0.05|-
+STEP 8.0|Civil defense siren=0.45;Reversing beeps=0.05;Siren=0.35;Sink (filling or washing)=0.3|-
+STEP 10.5|Bark=0.6|-
+STEP 11.0|Rain=0.45|-
+STEP 11.5|Glass=0.6;Beep, bleep=0.6|-
+STEP 12.5|Change ringing (campanology)=0.45;Pour=0.2;Liquid=0.9|-
+STEP 13.0|Yell=0.2;Boiling=0.4|-
+STEP 14.0|Fire=0.3|-
+STEP 16.5|Crumpling, crinkling=0.3;Artillery fire=0.6;Child speech, kid speaking=0.3;Change ringing (campanology)=0.6|explosion@0.6@1@3
+STEP 17.5|Walk, footsteps=0.05|-
+STEP 18.0|Fireworks=0.9;Emergency vehicle=0.2;Electric toothbrush=0.9;Child speech, kid speaking=0.05|-
+STEP 18.5|-|-
+STEP 21.0|Toot=0.2;Microwave oven=0.05;Sink (filling or washing)=0.3;Civil defense siren=0.2|-
+STEP 23.5|Bellow=0.05|-
+STEP 24.0|Machine gun=0.6;Shatter=0.4|glass_break@0.4@2@3
+STEP 25.0|Laughter=0.4|-
+STEP 27.5|Liquid=0.6;Reversing beeps=0.05|-
+STEP 28.0|Microwave oven=0.3|-
+CASE aleatorio_24|0.5|2|4|phone|-|-
+STEP 0.0|Steam whistle=0.35|-
+STEP 0.5|-|-
+STEP 1.0|Liquid=0.05|-
+STEP 1.5|Telephone bell ringing=0.9|-
+STEP 2.0|Typing=0.2|-
+STEP 2.5|Yell=0.05;Frying (food)=0.45;Meow=0.35|-
+STEP 5.0|Gunshot, gunfire=0.9;Steam whistle=0.2;Air horn, truck horn=0.6|explosion@0.9@1@3
+STEP 5.5|Pour=0.4;Children shouting=0.9;Telephone=0.05;Water=0.6|-
+STEP 6.0|Doorbell=0.2|-
+STEP 6.5|Doorbell=0.4|-
+STEP 7.0|Glass=0.35;Narration, monologue=0.4|glass_break@0.35@1@3
+STEP 7.5|Howl=0.05;Meow=0.2;Fire engine, fire truck (siren)=0.05;Children shouting=0.05|-
+CASE aleatorio_25|0.0|2|5|glass_break,doorbell|-|-
+STEP 0.0|Children shouting=0.4;Pig=0.4;Cheering=0.05|-
+STEP 2.5|Toilet flush=0.3;Alarm clock=0.45;Civil defense siren=0.45;Telephone=0.3|-
+STEP 3.5|-|-
+STEP 4.0|Fire alarm=0.35;Water=0.2;Gunshot, gunfire=0.4|-
+STEP 4.5|Siren=0.4;Telephone bell ringing=0.9|-
+STEP 5.0|Car alarm=0.6;Steam whistle=0.4|-
+STEP 7.5|-|-
+STEP 8.0|Ringtone=0.9;Smoke detector, smoke alarm=0.05;Fire=0.6;Doorbell=0.05|phone@0.9@1@2
+STEP 10.5|-|-
+STEP 11.0|Meow=0.4;Conversation=0.2;Frying (food)=0.3|-
+STEP 12.0|-|-
+STEP 13.0|Conversation=0.3|-
+STEP 13.5|Fill (with liquid)=0.45;Ambulance (siren)=0.05;Yell=0.35;Frying (food)=0.35|-
+STEP 14.0|Fire alarm=0.45|-
+STEP 15.0|-|-
+CASE aleatorio_26|1.0|1|3|cat|siren:3|-
+STEP 0.0|-|-
+STEP 0.5|Bellow=0.9;Water tap, faucet=0.2;Belly laugh=0.05;Car alarm=0.6|scream@0.9@1@3;alarm@0.6@1@3
+STEP 1.0|Rain on surface=0.3|-
+STEP 2.0|-|-
+STEP 3.0|-|-
+STEP 3.5|-|-
+STEP 4.0|Pour=0.3;Telephone=0.3;Explosion=0.35;Cheering=0.6|phone@0.3@1@2
+STEP 4.5|Alarm=0.6;Siren=0.6;Toot=0.35;Steam whistle=0.35|siren@0.6@1@3
+STEP 5.5|Change ringing (campanology)=0.9|-
+STEP 6.0|Chicken, rooster=0.2;Buzzer=0.45|-
+STEP 8.5|Children shouting=0.05|-
+STEP 11.0|Crying, sobbing=0.9|baby_cry@0.9@1@3
+STEP 11.5|Fire=0.6|-
+STEP 12.0|Shatter=0.4;Fire engine, fire truck (siren)=0.6;Howl=0.45|siren@0.6@1@3;glass_break@0.4@1@3;dog_bark@0.45@1@1
+STEP 12.5|Rain on surface=0.9|-
+STEP 15.0|-|-
+STEP 15.5|Walk, footsteps=0.05;Splash, splatter=0.6;Electric toothbrush=0.2;Church bell=0.05|-
+STEP 18.0|Rain=0.4;Insect=0.9|-
+STEP 19.0|Dog=0.35;Rain=0.05|-
+STEP 19.5|-|-
+STEP 20.0|-|-
+STEP 20.5|-|-
+STEP 21.0|Cheering=0.2|-
+STEP 21.5|Bellow=0.35|scream@0.35@1@3
+STEP 22.0|Children shouting=0.3;Siren=0.45|siren@0.45@1@3
+STEP 22.5|Drip=0.05|-
+STEP 23.0|Yip=0.4;Buzzer=0.6;Toilet flush=0.05;Frying (food)=0.9|alarm@0.6@2@3
+CASE aleatorio_27|0.25|1|1|-|-|-
+STEP 0.0|Siren=0.3;Bathtub (filling or washing)=0.35|-
+STEP 0.5|Shout=0.05|-
+STEP 3.0|Siren=0.4|-
+STEP 4.0|Caterwaul=0.35;Boiling=0.2|-
+STEP 4.5|Car alarm=0.4|alarm@0.4@1@3
+STEP 5.0|Screaming=0.35;Civil defense siren=0.2|-
+STEP 6.0|Fire alarm=0.3|-
+STEP 6.5|-|-
+STEP 7.0|Steam whistle=0.9;Toothbrush=0.05|-
+STEP 7.5|Typing=0.9|-
+STEP 8.0|Shatter=0.05|-
+STEP 9.0|Gunshot, gunfire=0.9|explosion@0.9@1@3
+STEP 9.5|Conversation=0.05;Beep, bleep=0.3;Firecracker=0.3|-
+STEP 10.0|-|-
+STEP 12.5|Fire=0.6;Belly laugh=0.2|-
+STEP 13.0|Fire alarm=0.45;Yell=0.6;Child speech, kid speaking=0.05|fire_alarm@0.45@1@4;scream@0.6@1@3
+STEP 13.5|-|-
+STEP 16.0|-|-
+CASE aleatorio_28|0.25|4|4|-|-|-
+STEP 0.0|-|-
+STEP 1.0|Splash, splatter=0.45;Ding-dong=0.6|-
+STEP 1.5|Air horn, truck horn=0.3|-
+STEP 2.0|-|-
+STEP 2.5|Ambulance (siren)=0.45;Church bell=0.05;Narration, monologue=0.3;Explosion=0.3|-
+STEP 3.5|Buzzer=0.3;Alarm clock=0.3|-
+STEP 4.5|Civil defense siren=0.3;Meow=0.35|-
+STEP 5.0|Steam whistle=0.6;Crowing, cock-a-doodle-doo=0.9;Church bell=0.4|-
+STEP 5.5|Church bell=0.3;Insect=0.3;Boiling=0.3;Caterwaul=0.4|-
+STEP 6.0|Crying, sobbing=0.6|-
+STEP 6.5|Bark=0.2;Water tap, faucet=0.2;Fire alarm=0.2;Change ringing (campanology)=0.35|-
+STEP 7.0|Chicken, rooster=0.3;Police car (siren)=0.05;Telephone=0.6;Liquid=0.9|-
+STEP 7.5|-|-
+STEP 8.0|Breaking=0.6|glass_break@0.6@1@3
+STEP 10.5|Boiling=0.05;Shatter=0.2;Firecracker=0.05|-
+STEP 11.5|Alarm clock=0.35;Air horn, truck horn=0.3|-
+STEP 12.0|Steam whistle=0.4;Bark=0.45;Frying (food)=0.9;Church bell=0.45|-
+STEP 14.5|Drip=0.2;Cap gun=0.45;Police car (siren)=0.45;Thunderstorm=0.2|-
+STEP 17.0|Shatter=0.3;Cat=0.3;Water tap, faucet=0.45|-
+STEP 17.5|Glass=0.35|-
+STEP 18.5|Machine gun=0.05|-
+STEP 21.0|-|-
+STEP 21.5|Church bell=0.2;Alarm clock=0.2|-
+STEP 22.0|Toilet flush=0.35|-
+STEP 22.5|-|-
+STEP 23.0|-|-
+CASE aleatorio_29|0.0|2|2|alarm,phone|knock:3|-
+STEP 0.0|Crumpling, crinkling=0.4;Church bell=0.4|-
+STEP 0.5|Fire engine, fire truck (siren)=0.05;Thunder=0.45|-
+STEP 1.0|Belly laugh=0.05;Insect=0.6;Ringtone=0.35|-
+STEP 1.5|Splash, splatter=0.4;Doorbell=0.45|-
+STEP 2.0|-|-
+STEP 4.5|-|-
+STEP 5.5|Rain=0.2;Pig=0.35|-
+STEP 6.5|Cheering=0.3|-
+CASE aleatorio_30|0.5|1|3|reversing,scream|-|-
+STEP 0.0|Fill (with liquid)=0.6|-
+STEP 0.5|-|-
+STEP 1.0|Toothbrush=0.3|-
+STEP 1.5|Glass=0.2|-
+STEP 4.0|-|-
+STEP 4.5|Crying, sobbing=0.45;Siren=0.6;Pig=0.4;Reversing beeps=0.9|siren@0.6@1@3;baby_cry@0.45@1@3
+STEP 5.0|-|-
+STEP 6.0|Ringtone=0.4|phone@0.4@1@2
+CASE aleatorio_31|0.5|5|5|phone,siren|-|-
+STEP 0.0|Fill (with liquid)=0.2;Air horn, truck horn=0.3;Crowing, cock-a-doodle-doo=0.4;Buzzer=0.4|-
+STEP 0.5|Thunder=0.35|-
+STEP 1.0|-|-
+STEP 1.5|Thunderstorm=0.35;Vehicle horn, car horn, honking=0.45;Church bell=0.4;Yell=0.9|-
+STEP 2.0|Fireworks=0.3|-
+STEP 4.5|Siren=0.35|-
+STEP 5.0|Explosion=0.6|-
+STEP 5.5|-|-
+STEP 8.0|Cap gun=0.3;Chicken, rooster=0.9;Reversing beeps=0.2;Bellow=0.45|-
+STEP 8.5|Toot=0.2;Ambulance (siren)=0.2|-
+STEP 9.5|Crowing, cock-a-doodle-doo=0.9;Splash, splatter=0.3;Thunderstorm=0.2|-
+STEP 12.0|Sink (filling or washing)=0.9|-
+STEP 12.5|Dog=0.35|-
+STEP 13.5|Telephone=0.4;Chicken, rooster=0.4;Fireworks=0.3|-
+STEP 14.0|-|-
+STEP 14.5|Fire alarm=0.2|-
+STEP 17.0|Cap gun=0.35;Ambulance (siren)=0.9;Breaking=0.35|glass_break@0.35@1@3
+STEP 17.5|Yip=0.2;Baby cry, infant cry=0.4;Crumpling, crinkling=0.05;Caterwaul=0.2|-
+STEP 18.0|Howl=0.2|-
+STEP 18.5|Fill (with liquid)=0.35;Belly laugh=0.2;Drip=0.2|-
+CASE aleatorio_32|0.75|1|2|knock,siren|-|-
+STEP 0.0|Shout=0.9|scream@0.9@1@3
+STEP 1.0|Belly laugh=0.4|-
+STEP 1.5|Beep, bleep=0.35;Frying (food)=0.05;Alarm=0.9|alarm@0.9@1@3
+STEP 2.0|-|-
+STEP 2.5|Narration, monologue=0.6;Baby cry, infant cry=0.05;Caterwaul=0.6;Yip=0.9|dog_bark@0.9@1@1
+STEP 3.5|Bark=0.9;Gunshot, gunfire=0.45;Crackle=0.6|-
+STEP 4.0|Breaking=0.35;Vehicle horn, car horn, honking=0.2|glass_break@0.35@1@3;car_horn@0.2@1@2
+STEP 4.5|-|-
+STEP 5.0|Artillery fire=0.3|-
+STEP 6.0|Telephone bell ringing=0.6|phone@0.6@1@2
+STEP 6.5|Telephone=0.2;Insect=0.9;Emergency vehicle=0.6|-
+STEP 7.0|Pig=0.2|-
+STEP 9.5|Dog=0.4;Toot=0.45;Fire alarm=0.35|fire_alarm@0.35@1@4
+STEP 10.0|Toilet flush=0.05|-
+STEP 10.5|-|-
+STEP 11.5|Beep, bleep=0.6|appliance@0.6@1@1
+STEP 12.5|Cap gun=0.6;Toot=0.2;Crackle=0.9;Liquid=0.2|car_horn@0.2@2@2
+STEP 13.5|Thunder=0.4|-
+STEP 14.5|-|-
+STEP 17.0|Boiling=0.3|-
+STEP 17.5|Artillery fire=0.6;Pig=0.4|-
+STEP 18.0|-|-
+CASE aleatorio_33|1.0|1|1|boiling,reversing|-|-
+STEP 0.0|Water=0.2;Artillery fire=0.05;Toothbrush=0.9|-
+STEP 0.5|Explosion=0.2;Church bell=0.35;Fireworks=0.35;Crying, sobbing=0.45|baby_cry@0.45@1@3
+STEP 3.0|Air horn, truck horn=0.6|car_horn@0.6@1@2
+STEP 3.5|Splash, splatter=0.3;Electric toothbrush=0.2;Speech=0.35;Pour=0.2|-
+STEP 4.0|-|-
+STEP 4.5|Yip=0.4;Emergency vehicle=0.3;Steam whistle=0.45;Doorbell=0.35|doorbell@0.35@1@2;dog_bark@0.4@1@1
+STEP 5.0|Firecracker=0.45;Explosion=0.6;Baby cry, infant cry=0.05;Cheering=0.9|explosion@0.6@1@3
+STEP 5.5|Splash, splatter=0.35;Walk, footsteps=0.4|-
+STEP 8.0|-|-
+STEP 8.5|Bark=0.4;Fire engine, fire truck (siren)=0.4;Meow=0.35|siren@0.4@1@3
+STEP 9.0|Conversation=0.9|-
+STEP 9.5|Caterwaul=0.05|-
+STEP 10.5|Toot=0.45|-
+STEP 13.0|Bellow=0.2;Conversation=0.9|-
+STEP 13.5|Doorbell=0.35;Reversing beeps=0.2;Crumpling, crinkling=0.45|doorbell@0.35@1@2
+STEP 14.0|Fill (with liquid)=0.2;Toothbrush=0.4;Microwave oven=0.2|-
+STEP 14.5|Bellow=0.45;Fireworks=0.2|scream@0.45@1@3
+STEP 15.0|Conversation=0.35;Alarm=0.6|alarm@0.6@1@3
+STEP 15.5|Howl=0.45;Screaming=0.05;Explosion=0.05;Ringtone=0.35|phone@0.35@1@2
+STEP 18.0|-|-
+STEP 19.0|Ambulance (siren)=0.2;Cricket=0.05|-
+STEP 19.5|Meow=0.6;Smoke detector, smoke alarm=0.6;Change ringing (campanology)=0.3|fire_alarm@0.6@1@4;cat@0.6@1@1
+STEP 20.0|Children shouting=0.2|-
+STEP 21.0|Crowing, cock-a-doodle-doo=0.05;Alarm clock=0.9;Yell=0.05|-
+STEP 22.0|Thunderstorm=0.6;Rain on surface=0.6;Belly laugh=0.4;Alarm clock=0.4|thunder@0.6@1@1
+STEP 24.5|Electric toothbrush=0.2;Artillery fire=0.2;Toot=0.6|car_horn@0.6@2@2
+CASE aleatorio_34|0.5|3|3|knock,fire|fire:3|-
+STEP 0.0|Toilet flush=0.4;Fill (with liquid)=0.4;Walk, footsteps=0.45|-
+STEP 1.0|Ding-dong=0.9;Doorbell=0.45;Crowing, cock-a-doodle-doo=0.35;Fire alarm=0.2|-
+STEP 1.5|Artillery fire=0.2;Bark=0.05;Telephone bell ringing=0.9;Doorbell=0.4|-
+STEP 2.0|Fill (with liquid)=0.9|-
+STEP 3.0|Knock=0.4;Thunder=0.2;Machine gun=0.45;Howl=0.45|-
+STEP 3.5|Telephone bell ringing=0.9;Boiling=0.2;Fire=0.3;Walk, footsteps=0.6|-
+STEP 6.0|-|-
+STEP 7.0|Meow=0.35|-
+STEP 7.5|Drip=0.45|-
+STEP 10.0|-|-
+STEP 10.5|Frying (food)=0.2|-
+STEP 11.5|Ding-dong=0.3;Doorbell=0.35;Drip=0.3|-
+STEP 12.5|-|-
+STEP 13.0|Toilet flush=0.2|-
+STEP 15.5|Crying, sobbing=0.4;Artillery fire=0.35;Bathtub (filling or washing)=0.2|-
+STEP 16.0|Rain=0.6;Splash, splatter=0.6;Yip=0.3;Meow=0.3|-
+STEP 16.5|Meow=0.2;Caterwaul=0.9|-
+STEP 17.0|-|-
+STEP 17.5|Doorbell=0.6;Liquid=0.45;Ding-dong=0.3|-
+STEP 18.0|Shatter=0.6|glass_break@0.6@1@3
+STEP 18.5|Fireworks=0.3;Fire=0.35;Children shouting=0.9;Vehicle horn, car horn, honking=0.2|-
+STEP 21.0|Vehicle horn, car horn, honking=0.3;Telephone bell ringing=0.3;Pour=0.4|-
+STEP 22.0|Boiling=0.2|-
+STEP 22.5|Cheering=0.6;Crowing, cock-a-doodle-doo=0.35;Walk, footsteps=0.6;Caterwaul=0.3|-
+STEP 23.0|Fire alarm=0.35;Rain=0.45|fire_alarm@0.35@1@4
+STEP 24.0|Yell=0.2;Explosion=0.3;Smoke detector, smoke alarm=0.35;Emergency vehicle=0.4|-
+STEP 24.5|Pour=0.3|-
+STEP 27.0|Yip=0.2|-
+STEP 27.5|Thunderstorm=0.35;Baby cry, infant cry=0.2;Rain=0.35|-
+STEP 28.5|Screaming=0.05;Buzzer=0.2|-
+CASE aleatorio_35|0.25|1|1|speech,scream|appliance:1|-
+STEP 0.0|Fireworks=0.3;Gunshot, gunfire=0.35;Fire alarm=0.6|fire_alarm@0.6@1@4
+STEP 0.5|Ringtone=0.2;Change ringing (campanology)=0.35;Sink (filling or washing)=0.9|-
+STEP 1.0|Alarm clock=0.2|-
+STEP 1.5|Smoke detector, smoke alarm=0.3|-
+STEP 4.0|Knock=0.4;Telephone bell ringing=0.4|knock@0.4@1@2
+STEP 5.0|Narration, monologue=0.45;Explosion=0.2|-
+STEP 5.5|Crackle=0.6;Emergency vehicle=0.05|-
+STEP 6.0|Screaming=0.35;Liquid=0.4;Belly laugh=0.3;Fire=0.9|-
+STEP 8.5|-|-
+STEP 9.5|-|-
+STEP 10.0|-|-
+CASE aleatorio_36|1.0|1|1|-|-|-
+STEP 0.0|Telephone=0.3|phone@0.3@1@2
+STEP 1.0|Water tap, faucet=0.35;Artillery fire=0.4;Crying, sobbing=0.3|baby_cry@0.3@1@3
+STEP 1.5|Insect=0.35;Pig=0.2|-
+STEP 2.0|Yell=0.45|scream@0.45@1@3
+STEP 2.5|Bellow=0.2;Thunderstorm=0.2;Walk, footsteps=0.45|-
+STEP 3.0|Ringtone=0.6;Ambulance (siren)=0.45;Shout=0.9;Thunderstorm=0.05|siren@0.45@1@3
+STEP 4.0|Boiling=0.35;Thunder=0.6;Rain on surface=0.6;Machine gun=0.6|thunder@0.6@1@1
+STEP 4.5|Toot=0.35;Buzzer=0.3;Narration, monologue=0.6;Thunder=0.3|alarm@0.3@1@3;car_horn@0.35@1@2
+STEP 5.5|Typing=0.2;Belly laugh=0.05;Fill (with liquid)=0.3|-
+STEP 6.0|Fire=0.2;Knock=0.3;Rain on surface=0.45|knock@0.3@1@2
+STEP 8.5|Typing=0.2;Crackle=0.4|-
+STEP 9.0|Bellow=0.45;Pig=0.4;Telephone bell ringing=0.05;Reversing beeps=0.35|reversing@0.35@1@2
+STEP 10.0|Conversation=0.2;Pour=0.9;Breaking=0.3;Screaming=0.45|-
+STEP 10.5|-|-
+STEP 11.0|Conversation=0.35;Boiling=0.6;Walk, footsteps=0.45;Reversing beeps=0.45|-
+STEP 11.5|Steam whistle=0.05;Cricket=0.45|-
+STEP 12.5|Steam whistle=0.9;Thunderstorm=0.35|-
+STEP 15.0|Telephone bell ringing=0.05|-
+CASE aleatorio_37|0.25|2|2|-|-|-
+STEP 0.0|Drip=0.6;Siren=0.45;Rain=0.9|-
+STEP 0.5|Child speech, kid speaking=0.9|-
+STEP 1.0|Police car (siren)=0.9;Steam whistle=0.3|-
+STEP 3.5|-|-
+STEP 4.0|Church bell=0.05;Yip=0.9|-
+STEP 4.5|Fire=0.3;Liquid=0.9;Car alarm=0.4;Yell=0.3|-
+STEP 5.0|Electric toothbrush=0.35|-
+STEP 5.5|Church bell=0.3;Shatter=0.4;Howl=0.9;Bark=0.35|glass_break@0.4@1@3
+STEP 8.0|Ringtone=0.2|-
+STEP 9.0|Shout=0.4|-
+STEP 11.5|Civil defense siren=0.6|-
+STEP 12.0|Cap gun=0.6;Bellow=0.2;Insect=0.4|-
+STEP 12.5|Insect=0.45;Ambulance (siren)=0.2;Yip=0.3;Air horn, truck horn=0.2|-
+STEP 13.0|Fill (with liquid)=0.05|-
+STEP 13.5|Knock=0.45|-
+STEP 14.0|Air horn, truck horn=0.35;Civil defense siren=0.9|-
+STEP 15.0|Telephone bell ringing=0.35|-
+STEP 15.5|Steam whistle=0.3;Splash, splatter=0.45;Speech=0.6;Boiling=0.4|-
+STEP 16.5|Alarm clock=0.2;Police car (siren)=0.05|-
+STEP 17.0|Crackle=0.35|-
+STEP 17.5|Microwave oven=0.2;Thunder=0.6;Bellow=0.9|-
+STEP 18.0|Sink (filling or washing)=0.9|-
+STEP 18.5|Police car (siren)=0.3;Liquid=0.35|-
+STEP 19.0|Telephone=0.2;Typing=0.2;Sink (filling or washing)=0.05|-
+STEP 20.0|-|-
+CASE aleatorio_38|0.5|3|4|appliance,dog_bark|-|-
+STEP 0.0|Splash, splatter=0.45|-
+STEP 0.5|Telephone bell ringing=0.45;Screaming=0.6|-
+STEP 1.0|Toilet flush=0.35;Microwave oven=0.2|-
+STEP 3.5|-|-
+STEP 4.0|Beep, bleep=0.3;Fireworks=0.9;Ambulance (siren)=0.6|explosion@0.9@1@3
+STEP 4.5|Vehicle horn, car horn, honking=0.2;Fire=0.3;Belly laugh=0.6;Knock=0.9|-
+STEP 5.0|Telephone bell ringing=0.4|-
+STEP 6.0|Meow=0.45|-
+STEP 7.0|Cheering=0.2;Artillery fire=0.05|-
+STEP 9.5|-|-
+CASE aleatorio_39|0.25|1|1|baby_cry|alarm:2|-
+STEP 0.0|Firecracker=0.3|-
+STEP 0.5|Beep, bleep=0.3|-
+STEP 1.5|Conversation=0.9;Artillery fire=0.6;Change ringing (campanology)=0.6;Liquid=0.05|-
+STEP 2.0|Frying (food)=0.4;Gunshot, gunfire=0.6|-
+STEP 3.0|Drip=0.3|-
+STEP 3.5|Artillery fire=0.35;Yell=0.35|-
+STEP 6.0|Knock=0.2;Change ringing (campanology)=0.6|-
+STEP 7.0|Electric toothbrush=0.6|-
+STEP 7.5|Insect=0.3|-
+STEP 10.0|Toilet flush=0.05;Siren=0.3;Yip=0.45;Ringtone=0.35|-
+STEP 11.0|Siren=0.3;Firecracker=0.35|-
+STEP 13.5|Alarm clock=0.4|alarm@0.4@1@2
+STEP 14.0|-|-
+STEP 14.5|Breaking=0.45|glass_break@0.45@1@3
+STEP 17.0|Fill (with liquid)=0.9;Alarm=0.3|-
+STEP 19.5|Water=0.9;Bellow=0.05;Narration, monologue=0.45;Rain on surface=0.45|-
+STEP 20.0|Pour=0.45;Breaking=0.9;Ding-dong=0.05;Liquid=0.3|-
+STEP 21.0|Thunder=0.2|-
+STEP 21.5|-|-
+STEP 22.0|Baby cry, infant cry=0.45;Rain=0.05;Insect=0.2;Toothbrush=0.4|-
+STEP 22.5|-|-
+STEP 23.0|Telephone=0.4|-
+STEP 23.5|-|-
+STEP 24.0|-|-
+STEP 24.5|-|-
+CASE aleatorio_40|0.25|3|5|cat,explosion|-|-
+STEP 0.0|Cap gun=0.45|-
+STEP 0.5|Electric toothbrush=0.35;Cricket=0.05|-
+STEP 1.5|Child speech, kid speaking=0.6;Cap gun=0.3|-
+STEP 4.0|Fill (with liquid)=0.05;Caterwaul=0.3;Electric toothbrush=0.45|-
+STEP 4.5|Dog=0.2|-
+STEP 5.0|Ding-dong=0.45;Rain=0.6|-
+STEP 5.5|Typing=0.4;Yell=0.05;Cap gun=0.6|-
+STEP 8.0|Glass=0.6|glass_break@0.6@1@3
+STEP 8.5|Pour=0.6;Narration, monologue=0.2;Buzzer=0.3;Meow=0.6|-
+STEP 9.0|Liquid=0.05;Electric toothbrush=0.35|-
+CASE aleatorio_41|0.75|1|1|-|doorbell:2|-
+STEP 0.0|Beep, bleep=0.4|appliance@0.4@1@1
+STEP 0.5|Explosion=0.05;Walk, footsteps=0.45;Laughter=0.3;Glass=0.05|-
+STEP 1.0|Toilet flush=0.45;Cap gun=0.45;Buzzer=0.45|alarm@0.45@1@3
+STEP 1.5|Frying (food)=0.2;Drip=0.3;Bark=0.9|dog_bark@0.9@1@1
+STEP 4.0|-|-
+STEP 5.0|Ding-dong=0.9|doorbell@0.9@1@2
+STEP 5.5|-|-
+STEP 6.0|Ringtone=0.9;Ambulance (siren)=0.45;Shout=0.3|phone@0.9@1@2
+STEP 7.0|Beep, bleep=0.2|-
+STEP 7.5|-|-
+STEP 8.5|Change ringing (campanology)=0.2;Pour=0.45|-
+STEP 9.0|-|-
+STEP 9.5|-|-
+STEP 10.0|-|-
+STEP 10.5|Walk, footsteps=0.45;Cap gun=0.4|-
+STEP 11.0|Explosion=0.9;Rain on surface=0.4|explosion@0.9@1@3
+STEP 11.5|Crackle=0.9;Beep, bleep=0.9;Cat=0.9|cat@0.9@1@1
+STEP 12.0|-|-
+STEP 12.5|Fill (with liquid)=0.9;Drip=0.3;Yell=0.35|scream@0.35@1@3
+STEP 15.0|Boiling=0.05;Civil defense siren=0.45;Rain=0.05;Steam whistle=0.9|-
+STEP 15.5|Telephone bell ringing=0.4|phone@0.4@1@2
+STEP 18.0|Bellow=0.4|-
+STEP 20.5|Breaking=0.6|glass_break@0.6@1@3
+STEP 21.5|Fire engine, fire truck (siren)=0.4|-
+STEP 22.5|Electric toothbrush=0.2|-
+CASE aleatorio_42|0.75|1|1|boiling,knock|-|-
+STEP 0.0|Bathtub (filling or washing)=0.4;Child speech, kid speaking=0.05|-
+STEP 0.5|Conversation=0.05|-
+STEP 1.0|Smoke detector, smoke alarm=0.2|fire_alarm@0.2@1@4
+STEP 1.5|-|-
+STEP 2.0|Siren=0.3|-
+STEP 2.5|Speech=0.6;Gunshot, gunfire=0.35;Car alarm=0.05|-
+STEP 3.5|Conversation=0.9;Insect=0.05|-
+STEP 4.0|Ambulance (siren)=0.05|-
+STEP 6.5|Screaming=0.45;Meow=0.2;Cricket=0.6|scream@0.45@1@3
+STEP 7.5|Fireworks=0.05|-
+STEP 8.0|Typing=0.45;Drip=0.45|-
+STEP 8.5|Typing=0.45;Cap gun=0.35|-
+STEP 9.5|Fire engine, fire truck (siren)=0.05;Liquid=0.9;Shout=0.6;Microwave oven=0.6|appliance@0.6@1@1
+STEP 12.0|Buzzer=0.6|alarm@0.6@1@3
+STEP 14.5|Crackle=0.45|-
+STEP 15.0|Beep, bleep=0.45|-
+STEP 17.5|-|-
+STEP 18.0|Crumpling, crinkling=0.35;Liquid=0.05;Air horn, truck horn=0.05;Splash, splatter=0.6|-
+STEP 18.5|Ringtone=0.9|phone@0.9@1@2
+STEP 19.5|-|-
+STEP 20.0|Pour=0.2;Shout=0.05;Knock=0.05|-
+STEP 20.5|-|-
+STEP 21.5|Yip=0.05;Thunder=0.4|-
+STEP 22.5|Explosion=0.4;Ringtone=0.4|-
+STEP 23.0|-|-
+STEP 23.5|Pour=0.35;Reversing beeps=0.45;Thunderstorm=0.9;Explosion=0.35|reversing@0.45@1@2;thunder@0.9@1@1
+CASE aleatorio_43|0.0|1|4|-|alarm:1|-
+STEP 0.0|-|-
+STEP 2.5|Insect=0.3|-
+STEP 3.0|Change ringing (campanology)=0.2|-
+STEP 5.5|Yell=0.4;Children shouting=0.45;Pour=0.45;Doorbell=0.2|-
+STEP 6.0|Alarm clock=0.35;Yell=0.3;Breaking=0.3;Thunder=0.45|-
+STEP 6.5|Bathtub (filling or washing)=0.35;Crumpling, crinkling=0.05|-
+STEP 7.0|Reversing beeps=0.45|-
+STEP 7.5|Dog=0.3;Glass=0.35;Thunderstorm=0.45|-
+STEP 8.0|Meow=0.35;Howl=0.4;Doorbell=0.45;Vehicle horn, car horn, honking=0.2|-
+STEP 8.5|Glass=0.45;Splash, splatter=0.4;Telephone bell ringing=0.2;Chicken, rooster=0.9|-
+STEP 9.0|Explosion=0.3|-
+STEP 10.0|Cricket=0.3;Laughter=0.4;Steam whistle=0.9;Yell=0.6|-
+STEP 11.0|Narration, monologue=0.35;Laughter=0.45;Cheering=0.35|-
+STEP 11.5|Howl=0.6;Breaking=0.35;Car alarm=0.2|-
+STEP 12.0|Baby cry, infant cry=0.9;Emergency vehicle=0.05;Yip=0.4|baby_cry@0.9@1@3
+STEP 12.5|-|-
+STEP 13.0|Fire engine, fire truck (siren)=0.6|-
+STEP 13.5|Fill (with liquid)=0.45;Car alarm=0.35;Cat=0.6;Telephone bell ringing=0.2|-
+STEP 14.5|Caterwaul=0.05;Toilet flush=0.4;Siren=0.3|-
+CASE aleatorio_44|0.75|1|1|-|glass_break:4|-
+STEP 0.0|Rain=0.05;Meow=0.45|-
+STEP 0.5|Child speech, kid speaking=0.05;Crowing, cock-a-doodle-doo=0.35|-
+STEP 1.0|Ringtone=0.3;Fire=0.4|-
+STEP 2.0|Steam whistle=0.9|-
+STEP 2.5|Cricket=0.6|-
+STEP 3.0|-|-
+STEP 3.5|Walk, footsteps=0.3;Cricket=0.4;Police car (siren)=0.2;Child speech, kid speaking=0.3|-
+STEP 4.5|Glass=0.6|glass_break@0.6@1@4
+STEP 7.0|Emergency vehicle=0.6|siren@0.6@1@3
+STEP 7.5|Car alarm=0.4;Thunder=0.35|alarm@0.4@1@3
+STEP 8.0|Toothbrush=0.45;Toot=0.9|car_horn@0.9@1@2
+STEP 10.5|Laughter=0.45|-
+STEP 11.0|Thunder=0.9;Caterwaul=0.6|thunder@0.9@1@1
+STEP 11.5|-|-
+STEP 12.0|Telephone bell ringing=0.45|phone@0.45@1@2
+STEP 12.5|-|-
+STEP 15.0|Electric toothbrush=0.45;Conversation=0.3;Civil defense siren=0.3|-
+STEP 16.0|Change ringing (campanology)=0.9|-
+STEP 17.0|Electric toothbrush=0.6|-
+STEP 17.5|Firecracker=0.3;Beep, bleep=0.45;Alarm=0.4;Boiling=0.3|alarm@0.4@1@3
+STEP 18.0|Glass=0.2;Microwave oven=0.45;Boiling=0.05|glass_break@0.2@1@4;appliance@0.45@1@1
+STEP 18.5|Children shouting=0.35;Toilet flush=0.35|scream@0.35@1@3
+CASE aleatorio_45|0.5|1|1|baby_cry,scream|-|-
+STEP 0.0|Laughter=0.3;Cap gun=0.05;Rain on surface=0.6|-
+STEP 2.5|Doorbell=0.3|-
+STEP 3.0|Cheering=0.35|-
+STEP 3.5|-|-
+STEP 4.0|Fireworks=0.9;Boiling=0.05;Rain on surface=0.35|explosion@0.9@1@3
+STEP 4.5|-|-
+STEP 7.0|Narration, monologue=0.3;Breaking=0.4|glass_break@0.4@1@3
+STEP 7.5|Bathtub (filling or washing)=0.6;Gunshot, gunfire=0.2;Yell=0.45;Speech=0.9|-
+CASE aleatorio_46|1.0|2|5|boiling|car_horn:1|-
+STEP 0.0|Yell=0.45;Thunder=0.4;Baby cry, infant cry=0.4;Belly laugh=0.35|-
+STEP 1.0|Thunder=0.35;Cheering=0.35|-
+STEP 1.5|Crying, sobbing=0.35|baby_cry@0.35@1@3
+STEP 2.0|-|-
+STEP 3.0|Conversation=0.3;Thunderstorm=0.3;Belly laugh=0.35|-
+STEP 3.5|-|-
+STEP 6.0|Water=0.6;Dog=0.05;Crumpling, crinkling=0.9;Bellow=0.4|-
+STEP 7.0|Cap gun=0.2;Typing=0.6;Vehicle horn, car horn, honking=0.05|-
+STEP 7.5|Liquid=0.3|-
+STEP 8.5|Emergency vehicle=0.05|-
+STEP 9.5|Shout=0.2|-
+STEP 10.0|Child speech, kid speaking=0.9;Emergency vehicle=0.9;Civil defense siren=0.6;Drip=0.6|-
+STEP 12.5|-|-
+STEP 13.0|Screaming=0.2|-
+STEP 15.5|Thunderstorm=0.6|-
+STEP 16.0|Toothbrush=0.35;Air horn, truck horn=0.9;Cap gun=0.2;Police car (siren)=0.35|-
+STEP 16.5|-|-
+STEP 17.0|-|-
+STEP 17.5|Fill (with liquid)=0.9;Drip=0.05;Toilet flush=0.9|-
+STEP 20.0|-|-
+STEP 21.0|Sink (filling or washing)=0.4;Car alarm=0.2;Cricket=0.45;Meow=0.4|-
+STEP 21.5|-|-
+STEP 22.0|Smoke detector, smoke alarm=0.4|fire_alarm@0.4@1@4
+STEP 24.5|Doorbell=0.6;Explosion=0.35;Bark=0.05|-
+STEP 25.0|Frying (food)=0.3|-
+STEP 27.5|Car alarm=0.3;Fire alarm=0.6;Crumpling, crinkling=0.05|fire_alarm@0.6@1@4
+STEP 28.0|Thunderstorm=0.35;Emergency vehicle=0.45|-
+CASE aleatorio_47|0.0|1|4|-|phone:4|-
+STEP 0.0|Toothbrush=0.9;Breaking=0.2;Bellow=0.35;Cheering=0.2|-
+STEP 0.5|Conversation=0.4|-
+STEP 1.0|Rain on surface=0.6;Smoke detector, smoke alarm=0.6;Insect=0.05|fire_alarm@0.6@1@4
+STEP 2.0|Insect=0.35;Shatter=0.4;Ding-dong=0.6;Fireworks=0.6|doorbell@0.6@1@2
+STEP 3.0|-|-
+STEP 3.5|Fire alarm=0.2;Bathtub (filling or washing)=0.05;Crackle=0.6|-
+STEP 4.0|Laughter=0.3;Crowing, cock-a-doodle-doo=0.45;Yip=0.35;Gunshot, gunfire=0.05|-
+STEP 4.5|-|-
+STEP 5.0|-|-
+STEP 5.5|Ambulance (siren)=0.05|-
+STEP 6.0|Dog=0.05;Beep, bleep=0.9;Toot=0.3;Child speech, kid speaking=0.4|appliance@0.9@1@1
+STEP 7.0|Narration, monologue=0.4;Artillery fire=0.45;Thunderstorm=0.05;Typing=0.9|-
+STEP 7.5|Bathtub (filling or washing)=0.45|-
+STEP 8.0|Fireworks=0.05|-
+STEP 8.5|Buzzer=0.2|-
+STEP 9.0|Pour=0.6;Dog=0.05;Police car (siren)=0.3|-
+CASE aleatorio_48|0.0|5|5|-|-|-
+STEP 0.0|Bark=0.2|-
+STEP 0.5|Explosion=0.6;Machine gun=0.05|-
+STEP 1.0|Belly laugh=0.9;Steam whistle=0.35|-
+STEP 3.5|Microwave oven=0.35;Screaming=0.2|-
+STEP 4.0|Baby cry, infant cry=0.2;Fire engine, fire truck (siren)=0.35|-
+STEP 6.5|Water tap, faucet=0.6;Screaming=0.6;Laughter=0.45;Bark=0.35|-
+STEP 9.0|Yell=0.2|-
+STEP 10.0|Cricket=0.35;Water=0.3;Beep, bleep=0.4;Church bell=0.05|-
+STEP 11.0|Meow=0.9|-
+STEP 11.5|Shatter=0.9;Bathtub (filling or washing)=0.05|glass_break@0.9@1@3
+STEP 12.5|Explosion=0.05;Cap gun=0.3;Bellow=0.6|-
+STEP 13.0|-|-
+STEP 13.5|-|-
+STEP 14.0|Water=0.05|-
+STEP 16.5|Beep, bleep=0.45;Machine gun=0.4;Water=0.6;Yell=0.45|-
+STEP 17.0|Rain on surface=0.45|-
+STEP 19.5|Cheering=0.45;Breaking=0.9;Children shouting=0.35;Vehicle horn, car horn, honking=0.2|-
+STEP 22.0|Chicken, rooster=0.6;Narration, monologue=0.9|-
+STEP 22.5|-|-
+STEP 25.0|Liquid=0.3|-
+STEP 27.5|Rain=0.05;Pig=0.45;Reversing beeps=0.45;Telephone=0.35|-
+STEP 28.0|-|-
+STEP 29.0|Telephone=0.6|-
+STEP 29.5|Fireworks=0.9|-
+STEP 30.0|Alarm=0.6;Firecracker=0.35;Rain=0.3;Frying (food)=0.2|-
+CASE aleatorio_49|0.25|2|2|-|-|-
+STEP 0.0|-|-
+STEP 1.0|Electric toothbrush=0.4;Siren=0.35|-
+STEP 3.5|Crumpling, crinkling=0.6;Emergency vehicle=0.05|-
+STEP 4.5|Ringtone=0.4;Explosion=0.05;Splash, splatter=0.2;Insect=0.6|-
+STEP 5.5|Toothbrush=0.4;Church bell=0.6;Telephone bell ringing=0.45;Splash, splatter=0.35|-
+STEP 6.0|Glass=0.3;Rain on surface=0.9;Shatter=0.4;Alarm clock=0.35|glass_break@0.4@1@3
+STEP 7.0|Cricket=0.45|-
+STEP 9.5|Typing=0.6;Yell=0.45;Belly laugh=0.3|-
+STEP 10.0|Siren=0.4;Laughter=0.6;Pig=0.9|-
+STEP 12.5|-|-
+STEP 15.0|Drip=0.9;Cricket=0.9;Firecracker=0.35;Electric toothbrush=0.6|-
+STEP 15.5|Smoke detector, smoke alarm=0.45|fire_alarm@0.45@1@4
+STEP 16.0|-|-
+STEP 18.5|-|-
+STEP 19.0|Speech=0.9;Telephone bell ringing=0.45|-
+STEP 20.0|Bathtub (filling or washing)=0.4;Alarm=0.2;Thunder=0.3|-
+STEP 20.5|Ringtone=0.6|-
+STEP 21.0|Speech=0.3;Walk, footsteps=0.6|-
+STEP 21.5|Drip=0.05|-
+STEP 22.5|Smoke detector, smoke alarm=0.05;Bark=0.05;Cat=0.2|-
+CASE aleatorio_50|1.0|1|2|-|-|-
+STEP 0.0|Thunder=0.6|thunder@0.6@1@1
+STEP 2.5|Bathtub (filling or washing)=0.35|-
+STEP 3.0|-|-
+STEP 5.5|Ding-dong=0.3;Yip=0.4|doorbell@0.3@1@2;dog_bark@0.4@1@1
+STEP 6.0|Cap gun=0.6;Water tap, faucet=0.35;Ding-dong=0.3;Ringtone=0.05|-
+STEP 6.5|-|-
+STEP 9.0|Thunder=0.45|-
+STEP 9.5|Breaking=0.45;Telephone bell ringing=0.35;Laughter=0.2|glass_break@0.45@1@3;phone@0.35@1@2
+STEP 10.0|Shatter=0.35;Ambulance (siren)=0.05|-
+CASE aleatorio_51|0.75|4|5|-|-|-
+STEP 0.0|Speech=0.45|-
+STEP 0.5|Baby cry, infant cry=0.6;Bark=0.3;Crumpling, crinkling=0.6|-
+STEP 3.0|-|-
+STEP 3.5|-|-
+STEP 4.5|Telephone=0.9;Toot=0.4;Reversing beeps=0.35;Belly laugh=0.6|-
+STEP 5.5|Microwave oven=0.6;Fire alarm=0.9|fire_alarm@0.9@1@4
+STEP 6.0|Laughter=0.3|-
+STEP 6.5|Smoke detector, smoke alarm=0.45|-
+STEP 7.5|Breaking=0.9;Liquid=0.05|glass_break@0.9@1@3
+STEP 8.0|Speech=0.3;Bellow=0.3;Rain on surface=0.2|-
+CASE aleatorio_52|0.75|1|4|-|-|-
+STEP 0.0|Cheering=0.9;Yip=0.4;Alarm clock=0.45|alarm@0.45@1@3
+STEP 0.5|Shout=0.2;Ringtone=0.2;Toilet flush=0.4;Machine gun=0.4|-
+STEP 1.0|Explosion=0.05;Fire engine, fire truck (siren)=0.45;Bark=0.6;Shatter=0.4|glass_break@0.4@1@3;dog_bark@0.6@1@1
+STEP 3.5|Siren=0.3;Doorbell=0.3;Bathtub (filling or washing)=0.6;Cap gun=0.05|doorbell@0.3@1@2
+STEP 4.0|-|-
+STEP 4.5|Beep, bleep=0.2;Siren=0.2;Alarm clock=0.2|-
+STEP 5.0|Howl=0.45;Electric toothbrush=0.35|-
+STEP 5.5|Toothbrush=0.3;Electric toothbrush=0.9;Bark=0.35|-
+STEP 8.0|-|-
+CASE aleatorio_53|0.0|2|4|-|water:3|-
+STEP 0.0|Gunshot, gunfire=0.45;Telephone bell ringing=0.2;Machine gun=0.2;Vehicle horn, car horn, honking=0.3|-
+STEP 0.5|Civil defense siren=0.35|-
+STEP 1.0|Boiling=0.6;Cricket=0.05;Liquid=0.45|-
+STEP 3.5|Walk, footsteps=0.45;Insect=0.05|-
+STEP 4.5|-|-
+STEP 5.0|-|-
+STEP 6.0|Narration, monologue=0.35;Glass=0.9;Electric toothbrush=0.2;Conversation=0.05|glass_break@0.9@1@3
+STEP 6.5|-|-
+STEP 7.0|Emergency vehicle=0.3|-
+STEP 7.5|Shout=0.05;Rain on surface=0.9;Rain=0.9|-
+STEP 8.0|Children shouting=0.6;Crumpling, crinkling=0.05;Narration, monologue=0.6;Toot=0.35|-
+STEP 10.5|-|-
+STEP 11.5|-|-
+STEP 12.0|Thunderstorm=0.4;Boiling=0.35;Crumpling, crinkling=0.05|-
+STEP 14.5|Insect=0.4;Shout=0.05|-
+STEP 15.0|Insect=0.2|-
+STEP 17.5|Baby cry, infant cry=0.2;Doorbell=0.35;Pig=0.45|-
+STEP 18.0|Emergency vehicle=0.6;Pig=0.6|-
+CASE aleatorio_54|0.25|1|1|-|-|-
+STEP 0.0|-|-
+STEP 0.5|Typing=0.6|-
+STEP 1.0|Ringtone=0.45;Bathtub (filling or washing)=0.6;Smoke detector, smoke alarm=0.9;Frying (food)=0.6|fire_alarm@0.9@1@4
+STEP 2.0|Firecracker=0.9;Fireworks=0.9;Cap gun=0.2|explosion@0.9@1@3
+STEP 3.0|Beep, bleep=0.9|appliance@0.9@1@1
+STEP 3.5|Ambulance (siren)=0.4|-
+STEP 6.0|Machine gun=0.6|-
+STEP 6.5|Ringtone=0.35;Electric toothbrush=0.05;Bark=0.6;Vehicle horn, car horn, honking=0.45|car_horn@0.45@1@2
+STEP 7.0|-|-
+STEP 8.0|Cheering=0.6|-
+STEP 8.5|Reversing beeps=0.35;Fireworks=0.4|-
+STEP 9.0|Breaking=0.6;Shout=0.05;Microwave oven=0.3|glass_break@0.6@1@3
+STEP 9.5|-|-
+STEP 10.0|-|-
+STEP 12.5|Caterwaul=0.45|-
+STEP 13.0|Frying (food)=0.6;Fire=0.35|-
+STEP 15.5|Fireworks=0.4|-
+STEP 16.0|Child speech, kid speaking=0.6;Cat=0.3;Insect=0.6|-
+STEP 18.5|Gunshot, gunfire=0.35;Toot=0.45;Splash, splatter=0.05|car_horn@0.45@1@2
+STEP 19.0|Buzzer=0.6;Baby cry, infant cry=0.4;Howl=0.9|alarm@0.6@1@3;baby_cry@0.4@1@3;dog_bark@0.9@1@1
+STEP 20.0|Smoke detector, smoke alarm=0.4;Steam whistle=0.35;Bathtub (filling or washing)=0.35;Doorbell=0.9|fire_alarm@0.4@1@4;doorbell@0.9@1@2
+STEP 20.5|-|-
+STEP 23.0|-|-
+STEP 25.5|Belly laugh=0.6;Speech=0.4|-
+CASE aleatorio_55|0.75|1|2|phone|-|-
+STEP 0.0|Laughter=0.4|-
+STEP 0.5|Vehicle horn, car horn, honking=0.35;Caterwaul=0.2|car_horn@0.35@1@2
+STEP 1.0|Conversation=0.9;Telephone bell ringing=0.2;Splash, splatter=0.6|-
+STEP 1.5|Walk, footsteps=0.4;Rain=0.05;Toot=0.4|-
+STEP 2.0|Toothbrush=0.6;Steam whistle=0.3;Fire=0.6|-
+STEP 4.5|Emergency vehicle=0.3;Doorbell=0.05;Artillery fire=0.45|-
+STEP 5.0|Splash, splatter=0.3|-
+STEP 6.0|Cheering=0.45;Toothbrush=0.9;Cap gun=0.05;Baby cry, infant cry=0.4|baby_cry@0.4@1@3
+STEP 7.0|Cat=0.35;Buzzer=0.35|alarm@0.35@1@3
+STEP 7.5|-|-
+STEP 8.0|Narration, monologue=0.9;Shatter=0.9|glass_break@0.9@1@3
+STEP 9.0|Microwave oven=0.6|appliance@0.6@1@1
+STEP 9.5|Typing=0.45;Rain=0.05;Crying, sobbing=0.35;Narration, monologue=0.05|-
+STEP 10.0|-|-
+STEP 11.0|Liquid=0.2|-
+STEP 11.5|Telephone=0.6|-
+STEP 12.0|Conversation=0.05|-
+STEP 14.5|-|-
+STEP 15.0|Fire engine, fire truck (siren)=0.9;Artillery fire=0.9|siren@0.9@1@3;explosion@0.9@1@3
+CASE aleatorio_56|0.25|1|1|speech,cat|speech:4|-
+STEP 0.0|Change ringing (campanology)=0.05;Child speech, kid speaking=0.2;Sink (filling or washing)=0.2;Pour=0.05|-
+STEP 1.0|Typing=0.2;Smoke detector, smoke alarm=0.2;Yell=0.35|-
+STEP 1.5|Machine gun=0.6|-
+STEP 2.5|Fire=0.2;Reversing beeps=0.4|-
+STEP 3.0|Crumpling, crinkling=0.9|-
+STEP 4.0|Rain=0.3|-
+STEP 6.5|Emergency vehicle=0.45;Rain=0.35;Fill (with liquid)=0.4;Fire alarm=0.4|fire_alarm@0.4@1@4
+STEP 7.0|-|-
+STEP 9.5|Ringtone=0.4;Fire alarm=0.6|-
+STEP 10.0|Crowing, cock-a-doodle-doo=0.6|-
+STEP 11.0|Cheering=0.4|-
+STEP 11.5|Crying, sobbing=0.9|baby_cry@0.9@1@3
+STEP 12.5|Car alarm=0.45;Machine gun=0.2|alarm@0.45@1@3
+STEP 13.5|-|-
+STEP 14.0|Thunder=0.05|-
+STEP 15.0|-|-
+CASE aleatorio_57|0.25|1|4|-|-|-
+STEP 0.0|Howl=0.9|dog_bark@0.9@1@1
+STEP 1.0|Water=0.45|-
+STEP 2.0|Meow=0.3;Electric toothbrush=0.4;Toot=0.35;Glass=0.35|car_horn@0.35@1@2
+STEP 4.5|Alarm=0.35;Dog=0.6;Explosion=0.6|-
+STEP 5.0|Telephone bell ringing=0.35;Crackle=0.6|-
+STEP 7.5|Electric toothbrush=0.6;Knock=0.05;Cricket=0.2|-
+STEP 8.5|Toot=0.45|-
+STEP 9.0|Thunderstorm=0.3|-
+STEP 9.5|Fire=0.6;Alarm=0.2;Fire alarm=0.9|fire_alarm@0.9@1@4
+STEP 10.0|Yip=0.6;Splash, splatter=0.3;Water=0.9|-
+STEP 10.5|Telephone bell ringing=0.05;Fireworks=0.05;Change ringing (campanology)=0.3|-
+STEP 11.0|-|-
+STEP 11.5|-|-
+STEP 12.0|Explosion=0.35;Laughter=0.9;Baby cry, infant cry=0.45|baby_cry@0.45@1@3
+STEP 12.5|Telephone=0.3|-
+CASE aleatorio_58|0.5|1|2|-|car_horn:3|-
+STEP 0.0|-|-
+STEP 0.5|-|-
+STEP 3.0|Caterwaul=0.35;Firecracker=0.4;Children shouting=0.45|scream@0.45@1@3
+STEP 3.5|Boiling=0.45;Bellow=0.35;Screaming=0.3;Walk, footsteps=0.4|-
+STEP 6.0|Cheering=0.2;Telephone bell ringing=0.3;Police car (siren)=0.35;Rain on surface=0.9|-
+STEP 6.5|Smoke detector, smoke alarm=0.45;Telephone bell ringing=0.05|fire_alarm@0.45@1@4
+STEP 7.5|Toot=0.9|car_horn@0.9@1@3
+STEP 10.0|Doorbell=0.2;Telephone=0.05|-
+STEP 12.5|Vehicle horn, car horn, honking=0.2|-
+STEP 13.5|Toot=0.45|-
+STEP 14.5|Chicken, rooster=0.45;Change ringing (campanology)=0.9|-
+STEP 15.0|Liquid=0.3;Water tap, faucet=0.4;Splash, splatter=0.45|-
+STEP 15.5|-|-
+STEP 16.0|-|-
+STEP 17.0|Car alarm=0.4;Artillery fire=0.2;Splash, splatter=0.9|alarm@0.4@1@3
+STEP 17.5|Crowing, cock-a-doodle-doo=0.35;Microwave oven=0.9;Toot=0.6;Boiling=0.45|car_horn@0.6@2@3;appliance@0.9@1@1
+STEP 18.0|Ringtone=0.6;Speech=0.4;Typing=0.4|phone@0.6@1@2
+STEP 18.5|Bark=0.6|dog_bark@0.6@1@1
+CASE aleatorio_59|0.25|2|5|-|-|-
+STEP 0.0|-|-
+STEP 2.5|Change ringing (campanology)=0.4;Water tap, faucet=0.3;Reversing beeps=0.4|-
+STEP 3.0|Screaming=0.35|-
+STEP 4.0|Dog=0.05;Yell=0.9;Telephone bell ringing=0.4|-
+STEP 4.5|Air horn, truck horn=0.45;Emergency vehicle=0.3;Cricket=0.9;Buzzer=0.2|-
+STEP 5.0|Police car (siren)=0.45|-
+STEP 6.0|Electric toothbrush=0.45|-
+STEP 6.5|Cheering=0.3;Cricket=0.45;Fire engine, fire truck (siren)=0.05|-
+STEP 7.0|Telephone bell ringing=0.6|-
+CASE ajuste_aprendido_sube_umbral|0.5|2|3|thunder,cat,fire,speech|-|doorbell:0.1
+STEP 0.0|Doorbell=0.4|-
+STEP 0.5|Doorbell=0.4|-
+STEP 1.0|Doorbell=0.46|-
+STEP 1.5|Doorbell=0.46|doorbell@0.46@1@2
+CASE ajuste_aprendido_no_toca_otras|0.5|2|3|thunder,cat,fire,speech|-|dog_bark:0.15
+STEP 0.0|Knock=0.3;Bark=0.7|-
+STEP 0.5|Knock=0.3;Bark=0.7|knock@0.3@1@2
+CASE ajuste_aprendido_recorta_a_095|0.0|2|3|thunder,cat,fire,speech|-|explosion:0.15
+STEP 0.0|Explosion=0.94|-
+STEP 0.5|Explosion=0.96|explosion@0.96@1@3
+CASE aleatorio_ajuste_00|0.75|2|3|-|-|boiling:0.06,knock:0.03,siren:0.015
+STEP 0.0|Thunderstorm=0.2|-
+STEP 0.5|Explosion=0.6;Machine gun=0.3|-
+STEP 1.0|Yell=0.5;Narration, monologue=0.3|-
+STEP 1.5|Air horn, truck horn=0.6;Cap gun=0.3|-
+STEP 2.0|Crumpling, crinkling=0.4;Water=0.6|-
+STEP 2.5|Crackle=0.5;Steam whistle=0.8;Fireworks=0.3|-
+STEP 3.0|Rain on surface=0.3;Civil defense siren=0.4;Explosion=0.5|-
+STEP 3.5|Buzzer=0.4;Beep, bleep=0.4|-
+CASE aleatorio_ajuste_01|0.75|2|3|-|-|dog_bark:0.03,scream:0.015
+STEP 0.0|Police car (siren)=0.8;Howl=0.8|-
+STEP 0.5|Cap gun=0.5;Fill (with liquid)=0.6|-
+STEP 1.0|Boiling=0.8|-
+STEP 1.5|Baby cry, infant cry=0.3;Bathtub (filling or washing)=0.4|-
+STEP 2.0|Siren=0.6|-
+STEP 2.5|Laughter=0.6|-
+STEP 3.0|Fireworks=0.2;Siren=0.3|-
+STEP 3.5|Walk, footsteps=0.8|-
+STEP 4.0|Electric toothbrush=0.8;Beep, bleep=0.6;Belly laugh=0.8|-
+STEP 4.5|Police car (siren)=0.6;Meow=0.2;Thunder=0.3|-
+STEP 5.0|Bathtub (filling or washing)=0.4;Emergency vehicle=0.3;Insect=0.6|-
+STEP 5.5|Telephone=0.5|-
+CASE aleatorio_ajuste_02|0.75|2|3|-|-|car_horn:0.06,dog_bark:0.03,explosion:0.06,knock:0.15
+STEP 0.0|Liquid=0.2;Doorbell=0.8|-
+STEP 0.5|Baby cry, infant cry=0.3|-
+STEP 1.0|Crackle=0.4|-
+STEP 1.5|Cap gun=0.5;Telephone bell ringing=0.4;Screaming=0.2|-
+STEP 2.0|Crowing, cock-a-doodle-doo=0.6;Cat=0.2;Telephone bell ringing=0.3|-
+STEP 2.5|Cheering=0.2|-
+STEP 3.0|Belly laugh=0.4|-
+STEP 3.5|Yell=0.4|-
+CASE aleatorio_ajuste_03|0.5|2|3|-|-|baby_cry:0.09
+STEP 0.0|Yip=0.3;Ringtone=0.6;Belly laugh=0.8|-
+STEP 0.5|Siren=0.2|-
+STEP 1.0|Child speech, kid speaking=0.4;Speech=0.2;Boiling=0.8|-
+STEP 1.5|Buzzer=0.8;Frying (food)=0.4;Belly laugh=0.2|-
+STEP 2.0|Steam whistle=0.4|-
+STEP 2.5|Gunshot, gunfire=0.4;Ambulance (siren)=0.4|-
+STEP 3.0|Gunshot, gunfire=0.5|-
+STEP 3.5|Bathtub (filling or washing)=0.6|-
+STEP 4.0|Fire alarm=0.8;Insect=0.4;Crying, sobbing=0.5|fire_alarm@0.8@1@4
+STEP 4.5|Bark=0.2;Crying, sobbing=0.2|-
+CASE aleatorio_ajuste_04|0.5|2|3|-|-|baby_cry:0.09,knock:0.03,scream:0.09
+STEP 0.0|Conversation=0.3;Pour=0.5;Doorbell=0.3|-
+STEP 0.5|Siren=0.5|-
+STEP 1.0|Boiling=0.4;Breaking=0.8|glass_break@0.8@1@3
+STEP 1.5|Church bell=0.8|-
+STEP 2.0|Ambulance (siren)=0.8;Toothbrush=0.6;Water tap, faucet=0.5|-
+STEP 2.5|Bathtub (filling or washing)=0.6|-
+STEP 3.0|Cat=0.3;Insect=0.2|-
+STEP 3.5|Explosion=0.8;Electric toothbrush=0.2;Sink (filling or washing)=0.2|explosion@0.8@1@3
+STEP 4.0|Screaming=0.4;Howl=0.6;Cheering=0.4|-
+STEP 4.5|Cat=0.6|-
+STEP 5.0|Pour=0.8;Bathtub (filling or washing)=0.8;Toothbrush=0.4|-
+STEP 5.5|Breaking=0.2;Child speech, kid speaking=0.2|-
+STEP 6.0|Civil defense siren=0.4;Car alarm=0.6|-
+CASE aleatorio_ajuste_05|0.25|2|3|-|-|appliance:0.06,baby_cry:0.15,doorbell:0.03,speech:0.15
+STEP 0.0|Dog=0.3;Fire engine, fire truck (siren)=0.8;Shatter=0.4|glass_break@0.4@1@3
+STEP 0.5|Police car (siren)=0.8;Child speech, kid speaking=0.6;Insect=0.2|siren@0.8@1@3
+STEP 1.0|Narration, monologue=0.4;Cricket=0.8;Machine gun=0.6|-
+STEP 1.5|Glass=0.5;Cheering=0.5;Speech=0.2|-
+STEP 2.0|Yip=0.8;Conversation=0.3|-
+STEP 2.5|Beep, bleep=0.5|-
+STEP 3.0|Toothbrush=0.8;Speech=0.4;Beep, bleep=0.6|-
+STEP 3.5|Cap gun=0.4;Electric toothbrush=0.6|-
+STEP 4.0|Breaking=0.2;Toothbrush=0.4|-
+CASE aleatorio_ajuste_06|0.25|2|3|-|-|speech:0.09
+STEP 0.0|Narration, monologue=0.2;Crowing, cock-a-doodle-doo=0.4|-
+STEP 0.5|Water=0.8;Police car (siren)=0.4;Baby cry, infant cry=0.2|-
+STEP 1.0|Children shouting=0.2;Rain=0.4;Belly laugh=0.3|-
+STEP 1.5|Ambulance (siren)=0.4|-
+STEP 2.0|Reversing beeps=0.2;Typing=0.8;Children shouting=0.6|-
+STEP 2.5|Shatter=0.4|glass_break@0.4@1@3
+STEP 3.0|Buzzer=0.2;Fire=0.3|-
+STEP 3.5|Caterwaul=0.5|-
+STEP 4.0|Boiling=0.5;Crumpling, crinkling=0.8|-
+STEP 4.5|Breaking=0.2;Crackle=0.3;Ding-dong=0.4|-
+STEP 5.0|Howl=0.5;Air horn, truck horn=0.4;Thunderstorm=0.2|-
+STEP 5.5|Cat=0.8;Cheering=0.6;Toothbrush=0.8|-
+STEP 6.0|Explosion=0.2;Toilet flush=0.4;Cat=0.2|-
+STEP 6.5|Belly laugh=0.5;Knock=0.5|-
+STEP 7.0|Smoke detector, smoke alarm=0.5|fire_alarm@0.5@1@4
+STEP 7.5|Police car (siren)=0.8|-
+CASE aleatorio_ajuste_07|0.75|2|3|-|-|appliance:0.015,boiling:0.06,dog_bark:0.09,fire_alarm:0.03
+STEP 0.0|Cheering=0.8;Ambulance (siren)=0.5|-
+STEP 0.5|Glass=0.3;Knock=0.3|glass_break@0.3@1@3
+STEP 1.0|Siren=0.6|siren@0.6@1@3
+STEP 1.5|Conversation=0.4;Dog=0.4;Walk, footsteps=0.3|-
+STEP 2.0|Gunshot, gunfire=0.4|-
+STEP 2.5|Steam whistle=0.4;Rain=0.5|-
+STEP 3.0|Civil defense siren=0.3|-
+STEP 3.5|Water tap, faucet=0.4|-
+STEP 4.0|Bathtub (filling or washing)=0.5;Baby cry, infant cry=0.6|-
+STEP 4.5|Baby cry, infant cry=0.2|baby_cry@0.2@1@3
+CASE aleatorio_ajuste_08|0.25|2|3|-|-|siren:0.09
+STEP 0.0|Beep, bleep=0.4;Splash, splatter=0.4;Buzzer=0.8|-
+STEP 0.5|Insect=0.8;Explosion=0.3|-
+STEP 1.0|Caterwaul=0.3;Electric toothbrush=0.6;Chicken, rooster=0.5|-
+STEP 1.5|Thunder=0.6;Fire alarm=0.2|-
+STEP 2.0|Civil defense siren=0.6;Artillery fire=0.6;Ambulance (siren)=0.4|-
+STEP 2.5|Thunderstorm=0.4;Pour=0.2;Ambulance (siren)=0.2|-
+STEP 3.0|Steam whistle=0.5;Civil defense siren=0.2;Meow=0.3|-
+STEP 3.5|Ambulance (siren)=0.6;Pour=0.3;Explosion=0.4|-
+STEP 4.0|Buzzer=0.4|-
+STEP 4.5|Artillery fire=0.8;Beep, bleep=0.6;Crumpling, crinkling=0.3|-
+STEP 5.0|Telephone=0.6;Crackle=0.3|-
+STEP 5.5|Conversation=0.4;Vehicle horn, car horn, honking=0.5|-
+STEP 6.0|Baby cry, infant cry=0.6;Toothbrush=0.6|-
+STEP 6.5|Cat=0.3;Howl=0.6;Cap gun=0.6|-
+STEP 7.0|Cricket=0.4|-
+STEP 7.5|Doorbell=0.2|-
+STEP 8.0|Air horn, truck horn=0.5;Glass=0.8;Beep, bleep=0.3|glass_break@0.8@1@3
+STEP 8.5|Pig=0.5;Crying, sobbing=0.8;Children shouting=0.8|-
+STEP 9.0|Reversing beeps=0.8;Narration, monologue=0.5|-
+CASE aleatorio_ajuste_09|0.75|2|3|-|-|dog_bark:0.06,fire:0.03,phone:0.09,thunder:0.09
+STEP 0.0|Smoke detector, smoke alarm=0.3;Cap gun=0.8|fire_alarm@0.3@1@4
+STEP 0.5|Change ringing (campanology)=0.2;Rain=0.2|-
+STEP 1.0|Alarm clock=0.3;Telephone bell ringing=0.3|-
+STEP 1.5|Cap gun=0.5;Shout=0.8|-
+STEP 2.0|Crumpling, crinkling=0.4|-
+STEP 2.5|Crowing, cock-a-doodle-doo=0.3;Shout=0.4;Emergency vehicle=0.4|scream@0.4@1@3
+STEP 3.0|Frying (food)=0.4;Reversing beeps=0.2;Fire=0.3|-
+STEP 3.5|Shatter=0.4|glass_break@0.4@1@3
+CASE aleatorio_ajuste_10|0.75|2|3|-|-|doorbell:0.03,siren:0.03
+STEP 0.0|Crackle=0.4|-
+STEP 0.5|Buzzer=0.5;Smoke detector, smoke alarm=0.8;Howl=0.3|fire_alarm@0.8@1@4
+STEP 1.0|Crackle=0.3;Walk, footsteps=0.6;Telephone bell ringing=0.6|-
+STEP 1.5|Pig=0.2;Buzzer=0.3;Smoke detector, smoke alarm=0.6|alarm@0.3@1@3
+STEP 2.0|Telephone bell ringing=0.5|phone@0.5@1@2
+STEP 2.5|Ringtone=0.3;Bark=0.8|-
+STEP 3.0|Shatter=0.6;Pig=0.4|glass_break@0.6@1@3
+STEP 3.5|Machine gun=0.6;Typing=0.3;Thunderstorm=0.6|-
+STEP 4.0|Cat=0.2;Frying (food)=0.5|-
+STEP 4.5|Civil defense siren=0.3;Fill (with liquid)=0.3|-
+CASE aleatorio_ajuste_11|0.75|2|3|-|-|car_horn:0.06,fire_alarm:0.015,knock:0.015,scream:0.015
+STEP 0.0|Fire alarm=0.8;Cap gun=0.6|fire_alarm@0.8@1@4
+STEP 0.5|Caterwaul=0.3;Steam whistle=0.8;Dog=0.3|-
+STEP 1.0|Fire engine, fire truck (siren)=0.8;Baby cry, infant cry=0.5;Siren=0.3|-
+STEP 1.5|Ringtone=0.3|-
+STEP 2.0|Boiling=0.3|-
+STEP 2.5|Alarm clock=0.8;Doorbell=0.2|-
+STEP 3.0|Firecracker=0.2;Walk, footsteps=0.3|-
+STEP 3.5|Crackle=0.6;Knock=0.8;Howl=0.5|-
+STEP 4.0|Church bell=0.3|-
+STEP 4.5|Water tap, faucet=0.8;Bellow=0.4|-
+STEP 5.0|Toot=0.8;Fireworks=0.5;Change ringing (campanology)=0.3|-

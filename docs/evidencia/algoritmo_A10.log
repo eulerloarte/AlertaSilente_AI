@@ -1,0 +1,18 @@
+# Demo A10
+# Fecha: 2026-10-22T17:08:54
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python main.py demo-algoritmos --algoritmo A10
+######################################################################
+==============================================================================
+A10 · Registro, búsqueda y estadísticas (SQLite en memoria)
+  5 eventos guardados (solo metadatos; nunca audio)
+  Búsqueda 'tim' -> ['Timbre', 'Timbre']
+  Prioridad >= Alta -> ['Alarma de incendio', 'Sirena']
+  Estadísticas por categoría: Timbre=2; Alarma de incendio=1; Ladrido=1; Sirena=1
+  Retención de 1 día: se borraron 3 eventos antiguos; quedan 2
+  Exportación CSV: 2 filas + encabezado
+==============================================================================
+
+# Código de salida: 0

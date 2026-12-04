@@ -1,0 +1,17 @@
+# Demo A7
+# Fecha: 2026-10-22T17:08:41
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python main.py demo-algoritmos --algoritmo A7
+######################################################################
+==============================================================================
+A7 · Supresión de duplicados (enfriamiento de 8 s)
+  Detección continua cada 0,5 s durante 20 s:
+   t= 0.0s AVISO (resume 1 detección/es)
+   t= 8.0s AVISO (resume 16 detección/es)
+   t=16.0s AVISO (resume 16 detección/es)
+  3 avisos en lugar de 40 detecciones.
+==============================================================================
+
+# Código de salida: 0

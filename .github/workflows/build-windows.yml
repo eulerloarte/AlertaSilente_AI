@@ -1,0 +1,28 @@
+name: Build Windows EXE
+# Genera el .exe en un servidor Windows de GitHub (no se puede compilar para Windows desde Linux).
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r backend/requirements-dev.txt
+      - run: python -m pytest -q
+        env:
+          QT_QPA_PLATFORM: offscreen
+      - run: pyinstaller --noconfirm --clean packaging/AlertaSilente.spec
+      - name: Prueba rápida del ejecutable
+        run: |
+          dist\AlertaSilente\AlertaSilente-cli.exe doctor
+          dist\AlertaSilente\AlertaSilente-cli.exe demo-algoritmos --algoritmo A5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AlertaSilente-windows
+          path: dist/AlertaSilente

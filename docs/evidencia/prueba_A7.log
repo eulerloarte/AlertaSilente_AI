@@ -1,0 +1,21 @@
+# Pruebas de A7
+# Fecha: 2026-10-22T17:08:59
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python -m pytest -v -p no:cacheprovider tests/test_a7_cooldown.py
+######################################################################
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-9.1.1, pluggy-1.7.0 -- /home/claude/venv/bin/python
+rootdir: /home/claude/final/AlertaSilente_AI
+plugins: cov-7.1.0, platformdirs-4.12.3, anyio-4.15.1
+collecting ... collected 4 items
+
+tests/test_a7_cooldown.py::test_a7_cooldown_gate_unit PASSED             [ 25%]
+tests/test_a7_cooldown.py::test_a7_twenty_seconds_manual_example PASSED  [ 50%]
+tests/test_a7_cooldown.py::test_a7_engine_suppresses_then_reports_repeats PASSED [ 75%]
+tests/test_a7_cooldown.py::test_a7_engine_real_clock_cooldown PASSED     [100%]
+
+============================== 4 passed in 0.06s ===============================
+
+# Código de salida: 0

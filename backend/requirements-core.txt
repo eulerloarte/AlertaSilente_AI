@@ -1,0 +1,6 @@
+# Núcleo mínimo: simulador, pruebas, demo de algoritmos y modelo YAMNet real (sin internet).
+# Para todo lo demás usa:  python herramientas/instalar.py
+numpy>=1.26
+scipy>=1.11
+soundfile>=0.12
+ai-edge-litert>=1.0          # intérprete TFLite ligero (Windows/Linux/macOS, Python 3.10-3.14); lee models/yamnet.tflite

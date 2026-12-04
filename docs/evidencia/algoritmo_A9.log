@@ -1,0 +1,21 @@
+# Demo A9
+# Fecha: 2026-10-22T17:08:53
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python main.py demo-algoritmos --algoritmo A9
+######################################################################
+==============================================================================
+A9 · Segmentación de frases y WER
+  Audio sintético: 1,0 s silencio | 1,5 s voz | 1,5 s silencio | 2,0 s voz | 1,0 s silencio | 0,15 s clic | 1,5 s silencio
+  frase 1: 0.8 s -> 3.4 s (2.6 s)
+  frase 2: 3.8 s -> 6.9 s (3.1 s)
+  (El clic de 0,15 s se descarta: dura menos de 0,4 s de voz.)
+  WER «Voy a abrir la puerta ahora» vs «voy a abrir la puerta ahora»: 0% (S=0 D=0 I=0)
+  WER «Hay alguien en la puerta» vs «hay alguien en la fuerte»: 20% (S=1 D=0 I=0)
+  WER «Necesito ayuda por favor» vs «necesito ayuda»: 50% (S=0 D=2 I=0)
+  WER global de las 3 frases de ejemplo (hipótesis escritas a mano, NO salida de Whisper): 20.0%
+  Normalización: ['hola', 'angel']; operaciones: 2
+==============================================================================
+
+# Código de salida: 0

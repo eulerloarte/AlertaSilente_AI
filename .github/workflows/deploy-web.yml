@@ -1,0 +1,34 @@
+name: Publicar app web (GitHub Pages)
+# Publica la carpeta web/ como app instalable (PWA) en https://<usuario>.github.io/<repositorio>/
+# Ventaja sobre servirla desde la PC: GitHub Pages usa HTTPS con certificado válido, así el celular instala la app
+# y funciona sin conexión sin avisos de seguridad. Todo el análisis de audio sigue ocurriendo en el celular.
+# Activar una vez: Settings > Pages > Source = "GitHub Actions".
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy Pillow
+      - name: Los archivos generados deben estar al día
+        run: python scripts/build_web_assets.py --check
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/web
+      - id: deployment
+        uses: actions/deploy-pages@v4

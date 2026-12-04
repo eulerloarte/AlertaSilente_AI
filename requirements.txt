@@ -1,0 +1,4 @@
+# Driver PostgreSQL para la función serverless.
+psycopg[binary]>=3.2,<4
+# QR de invitaciones a salas, compartido con el servidor de escritorio.
+segno>=1.6,<2

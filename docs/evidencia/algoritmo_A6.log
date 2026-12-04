@@ -1,0 +1,17 @@
+# Demo A6
+# Fecha: 2026-10-22T17:08:40
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python main.py demo-algoritmos --algoritmo A6
+######################################################################
+==============================================================================
+A6 · Priorización y generación de alertas simultáneas
+  ventana 0: Alarma de incendio [Crítica, 0.60]
+  ventana 1: Timbre [Normal, 0.70], Ladrido [Baja, 0.90]
+  ventana 2: sin alertas (esperando confirmación)
+  Aciertos exigidos: crítica = 1, normal = 2, vidrio roto (regla k=1) = 1
+  Orden de entrega de [Ladrido(baja .95), Incendio(crítica .30), Timbre(normal .80)]: Incendio > Timbre > Ladrido
+==============================================================================
+
+# Código de salida: 0

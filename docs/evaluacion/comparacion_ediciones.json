@@ -1,0 +1,236 @@
+{
+ "anterior_desarrollo": {
+  "clips": {
+   "recall": 0.7797619047619048,
+   "n_pos": 168,
+   "ok": 131,
+   "ci": [
+    0.7112317489443875,
+    0.8357836419737604
+   ],
+   "neg_fa": 0.01864035087719298,
+   "n_neg": 912,
+   "fa": 17,
+   "confusions": 39,
+   "per": {
+    "alarm": "19/24",
+    "baby_cry": "22/24",
+    "car_horn": "8/24",
+    "dog_bark": "23/24",
+    "glass_break": "23/24",
+    "knock": "14/24",
+    "siren": "22/24"
+   }
+  },
+  "flujo": {
+   "per_hour": 21.3,
+   "alerts": 27,
+   "hours": 1.27,
+   "per_key": {
+    "phone": 1,
+    "dog_bark": 7,
+    "car_horn": 2,
+    "knock": 2,
+    "baby_cry": 1,
+    "glass_break": 4,
+    "alarm": 4,
+    "fire_alarm": 2,
+    "siren": 4
+   }
+  },
+  "flujo_hogar": {
+   "per_hour": 16.5,
+   "alerts": 11,
+   "hours": 0.67,
+   "per_key": {
+    "phone": 1,
+    "knock": 2,
+    "baby_cry": 1,
+    "glass_break": 4,
+    "car_horn": 1,
+    "dog_bark": 1,
+    "siren": 1
+   }
+  },
+  "fa_hora_categorias_originales": 21.3
+ },
+ "anterior_prueba": {
+  "clips": {
+   "recall": 0.8482142857142857,
+   "n_pos": 112,
+   "ok": 95,
+   "ci": [
+    0.77031213348588,
+    0.9030211077676937
+   ],
+   "neg_fa": 0.03289473684210526,
+   "n_neg": 608,
+   "fa": 20,
+   "confusions": 32,
+   "per": {
+    "alarm": "15/16",
+    "baby_cry": "15/16",
+    "car_horn": "8/16",
+    "dog_bark": "16/16",
+    "glass_break": "14/16",
+    "knock": "12/16",
+    "siren": "15/16"
+   }
+  },
+  "flujo": {
+   "per_hour": 34.3,
+   "alerts": 29,
+   "hours": 0.84,
+   "per_key": {
+    "baby_cry": 3,
+    "glass_break": 4,
+    "siren": 2,
+    "alarm": 4,
+    "dog_bark": 8,
+    "knock": 4,
+    "phone": 1,
+    "fire_alarm": 2,
+    "doorbell": 1
+   }
+  },
+  "flujo_hogar": {
+   "per_hour": 40.5,
+   "alerts": 18,
+   "hours": 0.44,
+   "per_key": {
+    "baby_cry": 3,
+    "glass_break": 4,
+    "siren": 1,
+    "alarm": 2,
+    "knock": 4,
+    "phone": 1,
+    "fire_alarm": 1,
+    "dog_bark": 2
+   }
+  },
+  "fa_hora_categorias_originales": 34.5
+ },
+ "edicion3_desarrollo": {
+  "clips": {
+   "recall": 0.8472222222222222,
+   "n_pos": 216,
+   "ok": 183,
+   "ci": [
+    0.7932105496762286,
+    0.8890988949420785
+   ],
+   "neg_fa": 0.01206140350877193,
+   "n_neg": 912,
+   "fa": 11,
+   "confusions": 7,
+   "per": {
+    "alarm": "21/24",
+    "baby_cry": "23/24",
+    "car_horn": "12/24",
+    "dog_bark": "23/24",
+    "explosion": "24/24",
+    "glass_break": "22/24",
+    "knock": "19/24",
+    "siren": "22/24",
+    "water": "17/24"
+   }
+  },
+  "flujo": {
+   "per_hour": 18.9,
+   "alerts": 24,
+   "hours": 1.27,
+   "per_key": {
+    "phone": 1,
+    "explosion": 5,
+    "water": 3,
+    "dog_bark": 1,
+    "car_horn": 2,
+    "knock": 3,
+    "baby_cry": 1,
+    "fire_alarm": 2,
+    "alarm": 3,
+    "siren": 2,
+    "glass_break": 1
+   }
+  },
+  "flujo_hogar": {
+   "per_hour": 24.0,
+   "alerts": 16,
+   "hours": 0.67,
+   "per_key": {
+    "phone": 1,
+    "explosion": 5,
+    "water": 3,
+    "knock": 3,
+    "baby_cry": 1,
+    "car_horn": 1,
+    "siren": 1,
+    "glass_break": 1
+   }
+  },
+  "fa_hora_categorias_originales": 12.6
+ },
+ "edicion3_prueba": {
+  "clips": {
+   "recall": 0.8472222222222222,
+   "n_pos": 144,
+   "ok": 122,
+   "ci": [
+    0.7795077130731837,
+    0.8968918929916857
+   ],
+   "neg_fa": 0.04111842105263158,
+   "n_neg": 608,
+   "fa": 25,
+   "confusions": 7,
+   "per": {
+    "alarm": "15/16",
+    "baby_cry": "15/16",
+    "car_horn": "11/16",
+    "dog_bark": "16/16",
+    "explosion": "15/16",
+    "glass_break": "11/16",
+    "knock": "13/16",
+    "siren": "14/16",
+    "water": "12/16"
+   }
+  },
+  "flujo": {
+   "per_hour": 35.5,
+   "alerts": 30,
+   "hours": 0.84,
+   "per_key": {
+    "baby_cry": 5,
+    "explosion": 2,
+    "knock": 5,
+    "water": 3,
+    "phone": 1,
+    "glass_break": 2,
+    "car_horn": 2,
+    "fire_alarm": 2,
+    "alarm": 4,
+    "boiling": 1,
+    "dog_bark": 3
+   }
+  },
+  "flujo_hogar": {
+   "per_hour": 45.0,
+   "alerts": 20,
+   "hours": 0.44,
+   "per_key": {
+    "baby_cry": 4,
+    "explosion": 1,
+    "water": 2,
+    "knock": 4,
+    "phone": 1,
+    "glass_break": 2,
+    "car_horn": 1,
+    "fire_alarm": 1,
+    "alarm": 2,
+    "boiling": 1,
+    "dog_bark": 1
+   }
+  },
+  "fa_hora_categorias_originales": 28.6
+ }
+}

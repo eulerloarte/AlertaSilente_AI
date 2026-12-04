@@ -1,0 +1,29 @@
+# Pruebas de A10
+# Fecha: 2026-10-22T17:09:06
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python -m pytest -v -p no:cacheprovider tests/test_a10_database.py
+######################################################################
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-9.1.1, pluggy-1.7.0 -- /home/claude/venv/bin/python
+rootdir: /home/claude/final/AlertaSilente_AI
+plugins: cov-7.1.0, platformdirs-4.12.3, anyio-4.15.1
+collecting ... collected 12 items
+
+tests/test_a10_database.py::test_settings_persist_and_garbage_falls_back PASSED [  8%]
+tests/test_a10_database.py::test_add_and_count PASSED                    [ 16%]
+tests/test_a10_database.py::test_search_filters_combine PASSED           [ 25%]
+tests/test_a10_database.py::test_search_is_safe_against_sql_injection PASSED [ 33%]
+tests/test_a10_database.py::test_search_validates_limits PASSED          [ 41%]
+tests/test_a10_database.py::test_stats_group_by_category PASSED          [ 50%]
+tests/test_a10_database.py::test_hourly_histogram_sums_to_total PASSED   [ 58%]
+tests/test_a10_database.py::test_retention_purge PASSED                  [ 66%]
+tests/test_a10_database.py::test_export_csv_and_json PASSED              [ 75%]
+tests/test_a10_database.py::test_stores_no_audio_columns PASSED          [ 83%]
+tests/test_a10_database.py::test_migration_adds_repeats_column PASSED    [ 91%]
+tests/test_a10_database.py::test_file_database_persists_between_sessions PASSED [100%]
+
+============================== 12 passed in 0.07s ==============================
+
+# Código de salida: 0

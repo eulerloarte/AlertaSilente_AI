@@ -1,0 +1,97 @@
+# Demostración reproducible de A1-A10
+# Fecha: 2026-10-22T17:08:32
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python main.py demo-algoritmos
+######################################################################
+==============================================================================
+A1 · Captura y validación de audio
+  tono 440 Hz de 2 s (válido)                      -> ACEPTADA  sin observaciones
+  señal vacía                                      -> RECHAZADA La señal está vacía.
+  0,05 s (demasiado corta)                         -> RECHAZADA Señal demasiado corta (0.05 s; mínimo 0.1 s).
+  contiene NaN                                     -> RECHAZADA La señal contiene 306 valores NaN/Inf.
+  valores en +-32768 (enteros sin normalizar)      -> RECHAZADA Valores fuera de [-1, 1] (pico 16384.00): ¿faltó normalizar enteros a float?; Saturación: 99.5% de las muestras están recortadas.
+  estéreo (2 dimensiones)                          -> RECHAZADA La señal debe ser mono (1 dimensión); tiene 2.
+  silencio digital                                 -> ACEPTADA  Silencio digital: todas las muestras son cero.
+  saturada (recortada)                             -> ACEPTADA  Saturación: 78.5% de las muestras están recortadas.
+==============================================================================
+A2 · Preprocesamiento y características (NumPy propio)
+  Tono de 440 Hz + ruido: 32000 muestras -> 61 tramos de 1024 (avance 512)
+  Nivel RMS = -11.0 dBFS | frecuencia dominante = 438 Hz | centroide = 444 Hz | cruces por cero = 0.055
+  Energía por banda: 0-500Hz: 100%, 500-2000Hz: 0%, 2000-8000Hz: 0%
+  Medidor de nivel (0..1): fuerte = 0.82, 40 dB más bajo = 0.15
+==============================================================================
+A3 · Clasificación de sonidos (YAMNet + agregación propia de sub-fragmentos)
+  Ventana de 2 s = 32000 muestras -> sub-fragmentos de 15600 que empiezan en [0, 7680, 15360]
+  Agregación de ejemplo (3 sub-fragmentos x 3 clases): max = [0.8, 0.9, 0.7], media = [0.4, 0.4, 0.37]
+  1-31482-A-42.wav (ESC-50: siren) 8.9 ms | top-3: Opera 0.26, Siren 0.20, Speech 0.20
+    regla «Sirena»: confianza 0.20 vs umbral 0.40 -> no supera el umbral
+  1-101336-A-30.wav (ESC-50: door_wood_knock) 8.8 ms | top-3: Door 0.67, Knock 0.67, Tap 0.20
+    regla «Golpes en la puerta»: confianza 0.67 vs umbral 0.35 -> ACIERTO
+  1-187207-A-20.wav (ESC-50: crying_baby) 9.7 ms | top-3: Speech 0.59, Child speech, kid speaking 0.15, Slap, smack 0.08
+    regla «Llanto de bebé»: confianza 0.02 vs umbral 0.40 -> no supera el umbral
+==============================================================================
+A4 · Umbrales con sensibilidad
+  Regla «Timbre»: confianza mínima base = 0.35
+  sensibilidad 0.0 -> umbral 0.55 | conf 0.20: no, conf 0.35: no, conf 0.50: no
+  sensibilidad 0.5 -> umbral 0.35 | conf 0.20: no, conf 0.35: ACIERTO, conf 0.50: ACIERTO
+  sensibilidad 1.0 -> umbral 0.15 | conf 0.20: ACIERTO, conf 0.35: ACIERTO, conf 0.50: ACIERTO
+==============================================================================
+A5 · Consenso temporal k-de-n (k=2, n=3)
+  ventana:  0  1  2  3  4  5  6  7  8  9
+  acierto:  0  1  0  1  1  0  0  1  0  0
+  confirma:  .  .  . SI SI SI  .  .  .  .
+==============================================================================
+A6 · Priorización y generación de alertas simultáneas
+  ventana 0: Alarma de incendio [Crítica, 0.60]
+  ventana 1: Timbre [Normal, 0.70], Ladrido [Baja, 0.90]
+  ventana 2: sin alertas (esperando confirmación)
+  Aciertos exigidos: crítica = 1, normal = 2, vidrio roto (regla k=1) = 1
+  Orden de entrega de [Ladrido(baja .95), Incendio(crítica .30), Timbre(normal .80)]: Incendio > Timbre > Ladrido
+==============================================================================
+A7 · Supresión de duplicados (enfriamiento de 8 s)
+  Detección continua cada 0,5 s durante 20 s:
+   t= 0.0s AVISO (resume 1 detección/es)
+   t= 8.0s AVISO (resume 16 detección/es)
+   t=16.0s AVISO (resume 16 detección/es)
+  3 avisos en lugar de 40 detecciones.
+==============================================================================
+A8 · Sonidos personalizados (clasificador propio: softmax / centroides)
+  Entrenamiento: 8 ejemplos propios + 8 de fondo + 100 de fondo genérico (ESC-50 mini)
+  [softmax] 2-130245-A-34.wav        esperado=mi_sonido P(mi_sonido)=0.66 -> bien
+  [softmax] 2-144031-A-34.wav        esperado=mi_sonido P(mi_sonido)=0.65 -> bien
+  [softmax] 4-218199-A-35.wav        esperado=otro      P(mi_sonido)=0.02 -> bien
+  [softmax] 4-218199-B-35.wav        esperado=otro      P(mi_sonido)=0.03 -> bien
+  [softmax] validación cruzada agrupada: exactitud 89%, exactitud balanceada 82%; aciertos en 4 clips NUNCA vistos = 4/4 (muestra muy pequeña)
+  [centroid] 2-130245-A-34.wav        esperado=mi_sonido P(mi_sonido)=0.81 -> bien
+  [centroid] 2-144031-A-34.wav        esperado=mi_sonido P(mi_sonido)=0.23 -> MAL
+  [centroid] 4-218199-A-35.wav        esperado=otro      P(mi_sonido)=0.01 -> bien
+  [centroid] 4-218199-B-35.wav        esperado=otro      P(mi_sonido)=0.03 -> bien
+  [centroid] validación cruzada agrupada: exactitud 86%, exactitud balanceada 74%; aciertos en 4 clips NUNCA vistos = 3/4 (muestra muy pequeña)
+  Mínimo de ejemplos por clase para entrenar: 3
+==============================================================================
+A9 · Segmentación de frases y WER
+  Audio sintético: 1,0 s silencio | 1,5 s voz | 1,5 s silencio | 2,0 s voz | 1,0 s silencio | 0,15 s clic | 1,5 s silencio
+  frase 1: 0.8 s -> 3.4 s (2.6 s)
+  frase 2: 3.8 s -> 6.9 s (3.1 s)
+  (El clic de 0,15 s se descarta: dura menos de 0,4 s de voz.)
+  WER «Voy a abrir la puerta ahora» vs «voy a abrir la puerta ahora»: 0% (S=0 D=0 I=0)
+  WER «Hay alguien en la puerta» vs «hay alguien en la fuerte»: 20% (S=1 D=0 I=0)
+  WER «Necesito ayuda por favor» vs «necesito ayuda»: 50% (S=0 D=2 I=0)
+  WER global de las 3 frases de ejemplo (hipótesis escritas a mano, NO salida de Whisper): 20.0%
+  Normalización: ['hola', 'angel']; operaciones: 2
+==============================================================================
+A10 · Registro, búsqueda y estadísticas (SQLite en memoria)
+  5 eventos guardados (solo metadatos; nunca audio)
+  Búsqueda 'tim' -> ['Timbre', 'Timbre']
+  Prioridad >= Alta -> ['Alarma de incendio', 'Sirena']
+  Estadísticas por categoría: Timbre=2; Alarma de incendio=1; Ladrido=1; Sirena=1
+  Retención de 1 día: se borraron 3 eventos antiguos; quedan 2
+  Exportación CSV: 2 filas + encabezado
+==============================================================================
+
+[stderr]
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+
+# Código de salida: 0

@@ -1,0 +1,23 @@
+# Pruebas de A4
+# Fecha: 2026-10-22T17:08:57
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python -m pytest -v -p no:cacheprovider tests/test_a4_threshold.py
+######################################################################
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-9.1.1, pluggy-1.7.0 -- /home/claude/venv/bin/python
+rootdir: /home/claude/final/AlertaSilente_AI
+plugins: cov-7.1.0, platformdirs-4.12.3, anyio-4.15.1
+collecting ... collected 6 items
+
+tests/test_a4_threshold.py::test_a4_is_hit_boundary_inclusive PASSED     [ 16%]
+tests/test_a4_threshold.py::test_a4_threshold_manual_examples[0.0-0.55] PASSED [ 33%]
+tests/test_a4_threshold.py::test_a4_threshold_manual_examples[0.5-0.35] PASSED [ 50%]
+tests/test_a4_threshold.py::test_a4_threshold_manual_examples[1.0-0.15] PASSED [ 66%]
+tests/test_a4_threshold.py::test_a4_threshold_is_clamped PASSED          [ 83%]
+tests/test_a4_threshold.py::test_a4_higher_sensitivity_never_raises_threshold PASSED [100%]
+
+============================== 6 passed in 0.04s ===============================
+
+# Código de salida: 0

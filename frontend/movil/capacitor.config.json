@@ -1,0 +1,11 @@
+{
+  "appId": "com.alertasilente.app",
+  "appName": "AlertaSilente",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

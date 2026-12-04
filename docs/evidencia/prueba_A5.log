@@ -1,0 +1,19 @@
+# Pruebas de A5
+# Fecha: 2026-10-22T17:08:58
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python -m pytest -v -p no:cacheprovider tests/test_a5_consensus.py
+######################################################################
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-9.1.1, pluggy-1.7.0 -- /home/claude/venv/bin/python
+rootdir: /home/claude/final/AlertaSilente_AI
+plugins: cov-7.1.0, platformdirs-4.12.3, anyio-4.15.1
+collecting ... collected 2 items
+
+tests/test_a5_consensus.py::test_a5_two_of_three_manual_trace PASSED     [ 50%]
+tests/test_a5_consensus.py::test_a5_memory_is_bounded_and_resize_keeps_recent PASSED [100%]
+
+============================== 2 passed in 0.03s ===============================
+
+# Código de salida: 0

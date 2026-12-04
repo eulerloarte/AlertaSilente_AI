@@ -1,0 +1,16 @@
+# Demo A2
+# Fecha: 2026-10-22T17:08:36
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python main.py demo-algoritmos --algoritmo A2
+######################################################################
+==============================================================================
+A2 · Preprocesamiento y características (NumPy propio)
+  Tono de 440 Hz + ruido: 32000 muestras -> 61 tramos de 1024 (avance 512)
+  Nivel RMS = -11.0 dBFS | frecuencia dominante = 438 Hz | centroide = 444 Hz | cruces por cero = 0.055
+  Energía por banda: 0-500Hz: 100%, 500-2000Hz: 0%, 2000-8000Hz: 0%
+  Medidor de nivel (0..1): fuerte = 0.82, 40 dB más bajo = 0.15
+==============================================================================
+
+# Código de salida: 0

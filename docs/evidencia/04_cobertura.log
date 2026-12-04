@@ -1,0 +1,58 @@
+# Cobertura de código
+# Fecha: 2026-10-22T17:08:22
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python -m pytest -q -p no:cacheprovider --cov=alertasilente --cov-report=term-missing
+######################################################################
+............................................s........................... [ 32%]
+........................................................................ [ 65%]
+........................s............................................... [ 98%]
+....                                                                     [100%]
+=============================== warnings summary ===============================
+tests/test_a1_audio_validation.py::test_list_input_devices_never_raises
+  <frozen importlib._bootstrap_external>:781: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f640d0464d0>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_a1_audio_validation.py::test_list_input_devices_never_raises
+  <frozen importlib._bootstrap_external>:781: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f640d0471f0>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.16-final-0 _______________
+
+Name                                Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------
+alertasilente/__init__.py               1      0   100%
+alertasilente/alert_engine.py         133      6    95%   153-158
+alertasilente/app.py                  201     34    83%   95-97, 100-106, 113, 118, 125-130, 135-136, 161, 168-171, 176-177, 180-182, 188, 203, 207, 232, 257
+alertasilente/audio_io.py             122     23    81%   46, 74-86, 120-121, 140, 146-147, 159, 171-174
+alertasilente/audio_validation.py      63      1    98%   89
+alertasilente/classifier.py            82     15    82%   57-61, 64-68, 114-117, 122, 142
+alertasilente/cli_config.py           126     11    91%   59, 69, 84, 94, 98, 111, 154, 156-157, 166-167
+alertasilente/config.py               147      6    96%   32-35, 174-175
+alertasilente/custom_sounds.py        248      7    97%   94, 204, 257, 285, 299, 347-348
+alertasilente/database.py             105      0   100%
+alertasilente/demo_algorithms.py      234      7    97%   42-45, 120, 204-205
+alertasilente/doctor.py                47      4    91%   50-51, 57-58
+alertasilente/evaluation.py           208      7    97%   141, 212-214, 267, 269, 288
+alertasilente/features.py              63      0   100%
+alertasilente/gui/__init__.py           0      0   100%
+alertasilente/gui/main_window.py      470     28    94%   144-147, 212, 216, 233-238, 337, 351-357, 528-529, 540, 554-555, 571-574
+alertasilente/logging_setup.py         34      0   100%
+alertasilente/models.py                34      0   100%
+alertasilente/notifiers.py             68      0   100%
+alertasilente/pipeline.py              60      0   100%
+alertasilente/privacy.py               25      2    92%   39-40
+alertasilente/simulator.py             30      0   100%
+alertasilente/transcription.py         90      1    99%   133
+alertasilente/tts.py                   64      5    92%   53-54, 60, 73-74
+alertasilente/wer.py                   49      1    98%   71
+-----------------------------------------------------------------
+TOTAL                                2704    158    94%
+218 passed, 2 skipped, 2 warnings in 45.40s
+
+# Código de salida: 0

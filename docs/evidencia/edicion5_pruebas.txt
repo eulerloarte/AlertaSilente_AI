@@ -1,0 +1,41 @@
+AlertaSilente AI — Edición 5 · reporte de pruebas (3 de diciembre de 2026)
+=========================================================================
+
+Pedido: rostro con 100 fotos, recuadro que sigue la cara y pasos uno por uno (estilo banca); APK con todas las
+funciones nuevas; conexión de los teléfonos desde otras redes; mejoras sin romper nada.
+
+1) Ciclo 1 (pytest completo, sin Kotlin en el PATH)
+   pytest: 473 passed, 2 skipped (paridad Kotlin sin kotlinc; TensorFlow completo no instalado)
+   Nota: en una corrida anterior con -x, una prueba de navegador (test_e2e_accounts, registro e inicio de sesión)
+   falló una vez por tiempo con la máquina cargada; repetida 3 veces sola y en el ciclo completo: siempre pasa.
+
+2) Ciclo 2 (versión final, con kotlinc en el PATH)
+   pytest completo: 475 passed, 1 skipped (TensorFlow completo no instalado; se usa TFLite)
+   node --test tests/web/*.test.mjs: 157 pass, 0 fail
+   Incluye pruebas con Chromium real: registro guiado con cámara falsa (recuadro visible, «Paso 1 de 5» con un solo
+   punto, luego «Paso 2 de 5», 100 muestras), salas en vivo y ventana de la PC, y la paridad Python/JS/Kotlin.
+
+3) Pruebas nuevas: tests/test_edicion5_remoto_apk.py (12)
+   - nombre del cloudflared oficial por sistema; túnel con un cloudflared falso: enlace, apagado, tiempo agotado,
+     caída del proceso y error al iniciarlo; descarga incompleta rechazada sin dejar restos; descarga correcta
+     (ejecutable, progreso, URL oficial).
+   - Tailscale (100.64/10) y ZeroTier detectados.
+   - /api/host/* rechaza Cf-Connecting-Ip, X-Forwarded-For, Forwarded y Cf-Ray aunque llegue desde 127.0.0.1.
+   - QR del enlace (409 sin enlace, 400 con IP ajena, SVG con enlace activo), public_url y activación/desactivación
+     desde la API.
+   - APK: reemplazo de assets/public, firmas viejas eliminadas, .so sin comprimir y alineado, clave reutilizada,
+     un bit cambiado hace fallar la firma, versionCode parcheado en el AndroidManifest real y código nativo intacto.
+
+4) APK entregado: AlertaSilente-edicion5.apk (60,2 MB)
+   - Base: AlertaSilente-debug.apk (compilado con Gradle). Se conservan todas sus entradas (código nativo, plugin
+     MonitorAmbiental, permisos, cordova.js); assets/public/ = web/ actual (52 archivos).
+   - versionCode 5, versionName 1.0, minSdk 24, targetSdk 36, ABIs arm64-v8a/armeabi-v7a/x86/x86_64.
+   - Firma APK v2 RSA-2048 verificada con el verificador propio y con apksigtool («v2 verified»).
+   - Clave de depuración en movil/firma/ (las siguientes versiones se instalan encima de esta).
+
+5) Comprobaciones visuales automatizadas
+   - Capturas de la pantalla del rostro (vista previa con recuadro, paso 2 con flecha a la derecha, paso 3 con flecha
+     a la izquierda, final «Rostro registrado (100 muestras)»). Sin errores de JavaScript.
+
+6) No probado aquí: un teléfono físico, una cámara real y un túnel real de Cloudflare (no hay salida a internet
+   general desde el entorno de pruebas). Ver «Límites conocidos» en INFORME_CAMBIOS §8.

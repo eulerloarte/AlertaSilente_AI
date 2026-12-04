@@ -1,0 +1,59 @@
+AlertaSilente AI · edición 4 · reporte de pruebas
+Generado: 2026-12-01T17:14:19-05:00 en el entorno de desarrollo (Linux, sin micrófono físico).
+
+1) python main.py doctor
+------------------------
+Diagnóstico de AlertaSilente AI
+
+  [OK   ] Python >= 3.9                  Python 3.13.18
+  [OK   ] numpy                          numpy 2.5.3
+  [OK   ] soundfile                      soundfile 0.14.0
+  [OK   ] PySide6                        PySide6 6.12.0
+  [aviso] sounddevice                    sounddevice: no disponible (OSError). Falta la biblioteca del sistema PortAudio (Linux: sudo apt install libportaudio2).
+  [aviso] faster_whisper                 faster_whisper: no disponible (ModuleNotFoundError). pip install faster-whisper (solo para subtítulos)
+  [aviso] pyttsx3                        pyttsx3: no disponible (ModuleNotFoundError). pip install pyttsx3 (solo para voz sintética)
+  [OK   ] cryptography                   cryptography 50.0.1
+  [OK   ] segno                          segno 1.6.6
+  [OK   ] Intérprete TFLite              ai-edge-litert / tflite-runtime / tensorflow
+  [OK   ] App web para el celular        /home/claude/work/AlertaSilente_AI/web
+  [OK   ] Modelo YAMNet local            /home/claude/work/AlertaSilente_AI/models/yamnet.tflite
+  [OK   ] Carpeta de datos escribible    /home/claude/work/AlertaSilente_AI/data
+  [aviso] Micrófono                      No se detectó micrófono (usa --file o --demo)
+  [OK   ] Modelos de rostro              /home/claude/work/AlertaSilente_AI/models/face
+  [OK   ] IP para los teléfonos          192.0.2.2
+  [OK   ] Certificado HTTPS              corresponde a esta red
+  [OK   ] Nombre en la red (mDNS)        alertasilente-vm.local
+  [OK   ] Puerto 8767 libre              ventana de la PC
+  [OK   ] Puerto 8443 libre              teléfonos
+
+Todo lo obligatorio está listo.
+
+2) Dos ciclos completos: pytest (incluye navegador Chromium real y paridad con Kotlin) + pruebas de JavaScript
+------------------------
+=== CICLO 1 · 2026-12-01T17:01:44-05:00 ===
+pytest exit 0
+463 passed, 1 skipped in 361.53s (0:06:01)
+# pass 14 # fail 0  tests/web/accounts.test.mjs
+# pass 3 # fail 0  tests/web/adaptation.test.mjs
+# pass 6 # fail 0  tests/web/audio.test.mjs
+# pass 3 # fail 0  tests/web/auth.test.mjs
+# pass 23 # fail 0  tests/web/dictation.test.mjs
+# pass 106 # fail 0  tests/web/engine.test.mjs
+# pass 2 # fail 0  tests/web/movil.test.mjs
+=== CICLO 2 · 2026-12-01T17:07:48-05:00 ===
+pytest exit 0
+463 passed, 1 skipped in 367.21s (0:06:07)
+# pass 14 # fail 0  tests/web/accounts.test.mjs
+# pass 3 # fail 0  tests/web/adaptation.test.mjs
+# pass 6 # fail 0  tests/web/audio.test.mjs
+# pass 3 # fail 0  tests/web/auth.test.mjs
+# pass 23 # fail 0  tests/web/dictation.test.mjs
+# pass 106 # fail 0  tests/web/engine.test.mjs
+# pass 2 # fail 0  tests/web/movil.test.mjs
+DONE
+
+La prueba omitida necesita una dependencia opcional que no está instalada en este entorno.
+Vectores dorados del motor: 103 escenarios y 1424 pasos idénticos en Python, JavaScript y Kotlin.
+
+Límites de este entorno: no hay micrófono ni cámara reales (se usan audio y video simulados), por eso
+«doctor» avisa de sounddevice/micrófono. En la PC del equipo ejecuten: python main.py doctor --mic

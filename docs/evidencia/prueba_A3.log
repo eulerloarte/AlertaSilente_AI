@@ -1,0 +1,24 @@
+# Pruebas de A3
+# Fecha: 2026-10-22T17:08:57
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python -m pytest -v -p no:cacheprovider tests/test_a3_classifier.py
+######################################################################
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-9.1.1, pluggy-1.7.0 -- /home/claude/venv/bin/python
+rootdir: /home/claude/final/AlertaSilente_AI
+plugins: cov-7.1.0, platformdirs-4.12.3, anyio-4.15.1
+collecting ... collected 7 items
+
+tests/test_a3_classifier.py::test_subframe_starts_manual_example PASSED  [ 14%]
+tests/test_a3_classifier.py::test_aggregate_max_and_mean PASSED          [ 28%]
+tests/test_a3_classifier.py::test_analysis_result_score_of_and_top PASSED [ 42%]
+tests/test_a3_classifier.py::test_tflite_adapter_with_fake_interpreter PASSED [ 57%]
+tests/test_a3_classifier.py::test_tflite_adapter_rejects_mismatched_class_map PASSED [ 71%]
+tests/test_a3_classifier.py::test_tflite_adapter_reports_missing_files PASSED [ 85%]
+tests/test_a3_classifier.py::test_yamnet_hub_adapter_with_fake_tensorflow SKIPPED [100%]
+
+========================= 6 passed, 1 skipped in 0.08s =========================
+
+# Código de salida: 0

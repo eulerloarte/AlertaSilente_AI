@@ -1,0 +1,22 @@
+{
+  "name": "alertasilente-movil",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AlertaSilente AI como aplicación Android instalable (Capacitor): empaqueta la carpeta web/ en una app nativa.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "preparar": "node scripts/prepare-web.mjs",
+    "android:agregar": "npm run preparar && cap add android && node scripts/patch-android.mjs",
+    "sincronizar": "npm run preparar && cap sync android && node scripts/patch-android.mjs",
+    "abrir": "cap open android",
+    "apk": "npm run sincronizar && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.5.3",
+    "@capacitor/core": "8.5.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.3"
+  }
+}

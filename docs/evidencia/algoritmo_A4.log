@@ -1,0 +1,16 @@
+# Demo A4
+# Fecha: 2026-10-22T17:08:38
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python main.py demo-algoritmos --algoritmo A4
+######################################################################
+==============================================================================
+A4 · Umbrales con sensibilidad
+  Regla «Timbre»: confianza mínima base = 0.35
+  sensibilidad 0.0 -> umbral 0.55 | conf 0.20: no, conf 0.35: no, conf 0.50: no
+  sensibilidad 0.5 -> umbral 0.35 | conf 0.20: no, conf 0.35: ACIERTO, conf 0.50: ACIERTO
+  sensibilidad 1.0 -> umbral 0.15 | conf 0.20: ACIERTO, conf 0.35: ACIERTO, conf 0.50: ACIERTO
+==============================================================================
+
+# Código de salida: 0

@@ -1,0 +1,471 @@
+{
+ "rules": [
+  {
+   "key": "doorbell",
+   "label": "Timbre",
+   "message": "Alguien podría estar tocando el timbre",
+   "patterns": [
+    "Doorbell",
+    "Ding-dong"
+   ],
+   "priority": 2,
+   "minConfidence": 0.35,
+   "cooldown": 8.0,
+   "color": "#2E86DE",
+   "icon": "bell",
+   "confirmWindows": null,
+   "rivals": [
+    "Church bell",
+    "Change ringing (campanology)"
+   ],
+   "defaultOn": true
+  },
+  {
+   "key": "knock",
+   "label": "Golpes en la puerta",
+   "message": "Alguien podría estar golpeando la puerta",
+   "patterns": [
+    "Knock"
+   ],
+   "priority": 2,
+   "minConfidence": 0.25,
+   "cooldown": 8.0,
+   "color": "#8E44AD",
+   "icon": "door",
+   "confirmWindows": null,
+   "rivals": [
+    "Walk, footsteps"
+   ],
+   "defaultOn": true
+  },
+  {
+   "key": "siren",
+   "label": "Sirena",
+   "message": "Se detecta una sirena cercana",
+   "patterns": [
+    "Siren",
+    "Civil defense siren",
+    "Emergency vehicle",
+    "Police car (siren)",
+    "Ambulance (siren)",
+    "Fire engine, fire truck (siren)"
+   ],
+   "priority": 3,
+   "minConfidence": 0.6,
+   "cooldown": 6.0,
+   "color": "#E67E22",
+   "icon": "siren",
+   "confirmWindows": null,
+   "rivals": [
+    "Vehicle horn, car horn, honking",
+    "Air horn, truck horn"
+   ],
+   "defaultOn": true
+  },
+  {
+   "key": "fire_alarm",
+   "label": "Alarma de incendio",
+   "message": "Posible alarma de incendio o humo",
+   "patterns": [
+    "Smoke detector, smoke alarm",
+    "Fire alarm"
+   ],
+   "priority": 4,
+   "minConfidence": 0.3,
+   "cooldown": 5.0,
+   "color": "#C0392B",
+   "icon": "flame",
+   "confirmWindows": null,
+   "rivals": [
+    "Alarm clock"
+   ],
+   "defaultOn": true
+  },
+  {
+   "key": "alarm",
+   "label": "Alarma / despertador",
+   "message": "Suena una alarma o un despertador",
+   "patterns": [
+    "Alarm",
+    "Alarm clock",
+    "Buzzer",
+    "Car alarm"
+   ],
+   "priority": 3,
+   "minConfidence": 0.3,
+   "cooldown": 8.0,
+   "color": "#D35400",
+   "icon": "alarm",
+   "confirmWindows": null,
+   "rivals": [
+    "Siren",
+    "Civil defense siren",
+    "Emergency vehicle",
+    "Police car (siren)",
+    "Ambulance (siren)",
+    "Fire engine, fire truck (siren)",
+    "Insect",
+    "Cricket"
+   ],
+   "defaultOn": true
+  },
+  {
+   "key": "baby_cry",
+   "label": "Llanto de bebé",
+   "message": "Se escucha el llanto de un bebé",
+   "patterns": [
+    "Baby cry, infant cry",
+    "Crying, sobbing"
+   ],
+   "priority": 3,
+   "minConfidence": 0.3,
+   "cooldown": 10.0,
+   "color": "#16A085",
+   "icon": "baby",
+   "confirmWindows": null,
+   "rivals": [
+    "Cat",
+    "Meow",
+    "Caterwaul"
+   ],
+   "defaultOn": true
+  },
+  {
+   "key": "dog_bark",
+   "label": "Ladrido",
+   "message": "Un perro está ladrando",
+   "patterns": [
+    "Bark",
+    "Dog",
+    "Yip",
+    "Howl"
+   ],
+   "priority": 1,
+   "minConfidence": 0.6,
+   "cooldown": 15.0,
+   "color": "#7F8C8D",
+   "icon": "paw",
+   "confirmWindows": null,
+   "rivals": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Pig",
+    "Cat",
+    "Meow"
+   ],
+   "defaultOn": true
+  },
+  {
+   "key": "phone",
+   "label": "Teléfono",
+   "message": "Suena un teléfono",
+   "patterns": [
+    "Telephone bell ringing",
+    "Ringtone",
+    "Telephone"
+   ],
+   "priority": 2,
+   "minConfidence": 0.4,
+   "cooldown": 8.0,
+   "color": "#2980B9",
+   "icon": "phone",
+   "confirmWindows": null,
+   "rivals": [
+    "Alarm clock",
+    "Alarm"
+   ],
+   "defaultOn": true
+  },
+  {
+   "key": "glass_break",
+   "label": "Vidrio roto",
+   "message": "Se detectó un vidrio rompiéndose",
+   "patterns": [
+    "Shatter",
+    "Glass",
+    "Breaking"
+   ],
+   "priority": 3,
+   "minConfidence": 0.3,
+   "cooldown": 10.0,
+   "color": "#B03A2E",
+   "icon": "burst",
+   "confirmWindows": 1,
+   "rivals": [
+    "Liquid",
+    "Pour",
+    "Fill (with liquid)",
+    "Drip",
+    "Water",
+    "Water tap, faucet",
+    "Toilet flush",
+    "Splash, splatter"
+   ],
+   "defaultOn": true
+  },
+  {
+   "key": "car_horn",
+   "label": "Bocina de auto",
+   "message": "Se escucha una bocina de vehículo",
+   "patterns": [
+    "Vehicle horn, car horn, honking",
+    "Air horn, truck horn",
+    "Toot"
+   ],
+   "priority": 2,
+   "minConfidence": 0.25,
+   "cooldown": 8.0,
+   "color": "#34495E",
+   "icon": "car",
+   "confirmWindows": null,
+   "rivals": [
+    "Siren",
+    "Civil defense siren",
+    "Emergency vehicle",
+    "Police car (siren)",
+    "Ambulance (siren)",
+    "Fire engine, fire truck (siren)"
+   ],
+   "defaultOn": true
+  },
+  {
+   "key": "explosion",
+   "label": "Explosión o disparo",
+   "message": "Se escuchó una explosión, un disparo o pirotecnia",
+   "patterns": [
+    "Explosion",
+    "Gunshot, gunfire",
+    "Machine gun",
+    "Artillery fire",
+    "Fireworks",
+    "Firecracker"
+   ],
+   "priority": 3,
+   "minConfidence": 0.75,
+   "cooldown": 10.0,
+   "color": "#922B21",
+   "icon": "boom",
+   "confirmWindows": 1,
+   "rivals": [
+    "Thunder",
+    "Thunderstorm",
+    "Cap gun"
+   ],
+   "defaultOn": true
+  },
+  {
+   "key": "scream",
+   "label": "Grito o pedido de ayuda",
+   "message": "Alguien está gritando cerca",
+   "patterns": [
+    "Screaming",
+    "Shout",
+    "Yell",
+    "Children shouting",
+    "Bellow"
+   ],
+   "priority": 3,
+   "minConfidence": 0.45,
+   "cooldown": 10.0,
+   "color": "#A93226",
+   "icon": "megaphone",
+   "confirmWindows": null,
+   "rivals": [
+    "Laughter",
+    "Belly laugh",
+    "Cheering"
+   ],
+   "defaultOn": true
+  },
+  {
+   "key": "water",
+   "label": "Agua corriendo",
+   "message": "Parece que hay un caño o una ducha abiertos",
+   "patterns": [
+    "Water tap, faucet",
+    "Sink (filling or washing)",
+    "Bathtub (filling or washing)"
+   ],
+   "priority": 2,
+   "minConfidence": 0.25,
+   "cooldown": 30.0,
+   "color": "#1F78B4",
+   "icon": "drop",
+   "confirmWindows": 3,
+   "rivals": [
+    "Toilet flush",
+    "Rain",
+    "Rain on surface",
+    "Toothbrush",
+    "Electric toothbrush"
+   ],
+   "defaultOn": true
+  },
+  {
+   "key": "boiling",
+   "label": "Olla o tetera hirviendo",
+   "message": "Algo está hirviendo o silba la tetera",
+   "patterns": [
+    "Boiling",
+    "Steam whistle"
+   ],
+   "priority": 2,
+   "minConfidence": 0.4,
+   "cooldown": 30.0,
+   "color": "#CA6F1E",
+   "icon": "pot",
+   "confirmWindows": 3,
+   "rivals": [],
+   "defaultOn": true
+  },
+  {
+   "key": "appliance",
+   "label": "Pitido de electrodoméstico",
+   "message": "Un microondas u otro aparato terminó (pitido)",
+   "patterns": [
+    "Microwave oven",
+    "Beep, bleep"
+   ],
+   "priority": 1,
+   "minConfidence": 0.45,
+   "cooldown": 20.0,
+   "color": "#5D6D7E",
+   "icon": "microwave",
+   "confirmWindows": null,
+   "rivals": [
+    "Alarm clock",
+    "Alarm",
+    "Smoke detector, smoke alarm",
+    "Fire alarm",
+    "Reversing beeps"
+   ],
+   "defaultOn": true
+  },
+  {
+   "key": "reversing",
+   "label": "Vehículo retrocediendo",
+   "message": "Un vehículo está dando marcha atrás cerca",
+   "patterns": [
+    "Reversing beeps"
+   ],
+   "priority": 2,
+   "minConfidence": 0.4,
+   "cooldown": 15.0,
+   "color": "#7D6608",
+   "icon": "truck",
+   "confirmWindows": null,
+   "rivals": [],
+   "defaultOn": true
+  },
+  {
+   "key": "thunder",
+   "label": "Tormenta o trueno",
+   "message": "Hay truenos cerca",
+   "patterns": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "priority": 1,
+   "minConfidence": 0.55,
+   "cooldown": 60.0,
+   "color": "#5B2C6F",
+   "icon": "storm",
+   "confirmWindows": null,
+   "rivals": [],
+   "defaultOn": false
+  },
+  {
+   "key": "cat",
+   "label": "Maullido",
+   "message": "Un gato está maullando",
+   "patterns": [
+    "Cat",
+    "Meow",
+    "Caterwaul"
+   ],
+   "priority": 1,
+   "minConfidence": 0.75,
+   "cooldown": 20.0,
+   "color": "#AF601A",
+   "icon": "cat",
+   "confirmWindows": null,
+   "rivals": [],
+   "defaultOn": false
+  },
+  {
+   "key": "fire",
+   "label": "Crepitar de fuego (experimental)",
+   "message": "Posible fuego crepitando: comprueba con la vista",
+   "patterns": [
+    "Fire",
+    "Crackle"
+   ],
+   "priority": 3,
+   "minConfidence": 0.15,
+   "cooldown": 20.0,
+   "color": "#E74C3C",
+   "icon": "flame",
+   "confirmWindows": 3,
+   "rivals": [
+    "Crumpling, crinkling",
+    "Typing",
+    "Rain",
+    "Frying (food)",
+    "Fireworks",
+    "Explosion"
+   ],
+   "defaultOn": false
+  },
+  {
+   "key": "speech",
+   "label": "Alguien está hablando",
+   "message": "Una persona habla cerca de ti",
+   "patterns": [
+    "Speech",
+    "Child speech, kid speaking",
+    "Conversation",
+    "Narration, monologue"
+   ],
+   "priority": 1,
+   "minConfidence": 0.85,
+   "cooldown": 30.0,
+   "color": "#2471A3",
+   "icon": "speech",
+   "confirmWindows": 3,
+   "rivals": [],
+   "defaultOn": false
+  }
+ ],
+ "vibration": {
+  "1": [
+   0,
+   200
+  ],
+  "2": [
+   0,
+   300,
+   200,
+   300
+  ],
+  "3": [
+   0,
+   500,
+   200,
+   500,
+   200,
+   500
+  ],
+  "4": [
+   0,
+   800,
+   200,
+   800,
+   200,
+   800,
+   200,
+   800
+  ]
+ },
+ "rivalRatio": 0.6,
+ "rulesVersion": 3
+}

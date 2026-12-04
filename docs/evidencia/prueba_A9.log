@@ -1,0 +1,32 @@
+# Pruebas de A9
+# Fecha: 2026-10-22T17:09:05
+# Sistema: Linux-6.18.44-fc-v140-x86_64-with-glibc2.39
+# Python: 3.13.16
+# Directorio: proyecto (raíz)
+# Comando: python -m pytest -v -p no:cacheprovider tests/test_a9_segmentation_wer.py
+######################################################################
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-9.1.1, pluggy-1.7.0 -- /home/claude/venv/bin/python
+rootdir: /home/claude/final/AlertaSilente_AI
+plugins: cov-7.1.0, platformdirs-4.12.3, anyio-4.15.1
+collecting ... collected 15 items
+
+tests/test_a9_segmentation_wer.py::test_segmenter_emits_utterance_after_pause PASSED [  6%]
+tests/test_a9_segmentation_wer.py::test_segmenter_discards_short_noise_and_caps_length PASSED [ 13%]
+tests/test_a9_segmentation_wer.py::test_flush_returns_pending_speech PASSED [ 20%]
+tests/test_a9_segmentation_wer.py::test_segment_stream_timestamps PASSED [ 26%]
+tests/test_a9_segmentation_wer.py::test_segment_stream_tail_is_flushed PASSED [ 33%]
+tests/test_a9_segmentation_wer.py::test_normalize_text PASSED            [ 40%]
+tests/test_a9_segmentation_wer.py::test_edit_operations_manual_example PASSED [ 46%]
+tests/test_a9_segmentation_wer.py::test_wer_values[hola mundo-hola mundo-0.0] PASSED [ 53%]
+tests/test_a9_segmentation_wer.py::test_wer_values[hola mundo-hola-0.5] PASSED [ 60%]
+tests/test_a9_segmentation_wer.py::test_wer_values[a b c d-a x c d-0.25] PASSED [ 66%]
+tests/test_a9_segmentation_wer.py::test_wer_values[Hola, \xbfc\xf3mo est\xe1s hoy?-hola como estas-0.25] PASSED [ 73%]
+tests/test_a9_segmentation_wer.py::test_wer_values[uno-uno dos tres-2.0] PASSED [ 80%]
+tests/test_a9_segmentation_wer.py::test_wer_rejects_empty_reference_and_corpus PASSED [ 86%]
+tests/test_a9_segmentation_wer.py::test_whisper_adapter_and_live_captioner PASSED [ 93%]
+tests/test_a9_segmentation_wer.py::test_captioner_reports_loader_errors PASSED [100%]
+
+============================== 15 passed in 1.39s ==============================
+
+# Código de salida: 0

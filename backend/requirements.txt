@@ -1,0 +1,41 @@
+# AlertaSilente AI - bibliotecas necesarias.
+#
+#   Instalación automática (recomendada):   python herramientas/instalar.py
+#   Instalación manual:                      pip install -r backend/requirements.txt
+#
+# El instalador lee los grupos de este archivo. Cada grupo empieza con una línea  # [nombre · obligatorio|opcional]
+# y se instala por separado: si un grupo opcional falla (por ejemplo, sin micrófono), el resto sigue funcionando.
+
+# [núcleo · obligatorio] Detección de sonidos con el modelo YAMNet incluido (funciona sin internet)
+numpy>=1.26
+scipy>=1.11
+soundfile>=0.12
+ai-edge-litert>=1.0
+
+# [interfaz · opcional] Ventana de escritorio con barra lateral e iconos
+PySide6>=6.6
+
+# [micrófono · opcional] Escuchar el micrófono en tiempo real (en Linux: sudo apt install libportaudio2)
+sounddevice>=0.4.6
+
+# [celular · opcional] Servidor para usar la aplicación desde el celular (HTTPS local) y código QR
+cryptography>=42.0
+pywebpush>=2.0
+segno>=1.6
+psutil>=5.9          # elegir la IP real de la red (evita adaptadores virtuales de WSL/VPN)
+zeroconf>=0.130      # nombre fijo en la red: alertasilente-<equipo>.local
+
+# [rostro · opcional] Iniciar sesión con la cara en la PC (OpenCV; los modelos YuNet y SFace ya vienen en models/face)
+opencv-python-headless>=4.8
+
+# [subtítulos · opcional] Voz a texto sin internet y dictado de usuario y contraseña (descarga el modelo la primera vez)
+sherpa-onnx>=1.12
+faster-whisper>=1.0
+
+# [voz · opcional] Voz sintética para responder en voz alta (en Linux: sudo apt install espeak-ng)
+pyttsx3>=2.90
+
+# Extras que NO se instalan solos (quita el # si los quieres):
+# scikit-learn>=1.3    # solo para comparar el clasificador propio con LogisticRegression (method="sklearn")
+# librosa>=0.10        # solo para aumento de datos con cambio de tono
+# tensorflow-hub>=0.16 # solo si borras models/yamnet.tflite (descarga YAMNet de internet; requiere tensorflow)
